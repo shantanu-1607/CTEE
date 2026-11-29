@@ -17,7 +17,7 @@ from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score,clas
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
-from forecast_core import ROOT,BUILDINGS,SEED,HistoryBaseline,hourly_features,monthly_series,monthly_features,feature_columns
+from forecast_core import ROOT,BUILDINGS,SEED,HistoryBaseline,hourly_features,monthly_series,monthly_features,feature_columns,predict_power
 
 R=ROOT/'results'
 A=ROOT/'artifacts'
@@ -95,7 +95,7 @@ def run_task(frame,task):
         for name,model in models.items():
             start=time.perf_counter()
             est=clone(model).fit(tr[features],tr.actual_kw)
-            pred=np.maximum(est.predict(va[features]),0)
+            pred=np.maximum(predict_power({'model':est,'features':features},va),0)
             cv.append({'task':task,'fold':i,'model':name,'macro_building_wape':macro_wape(va,pred),**regression_scores(va,pred),'seconds':time.perf_counter()-start})
             print(task,i,name,cv[-1]['macro_building_wape'],flush=True)
     comparison=pd.DataFrame(cv).groupby('model',sort=False).agg(mean_macro_wape=('macro_building_wape','mean'),sd_macro_wape=('macro_building_wape','std')).reset_index().sort_values('mean_macro_wape',kind='stable')
@@ -120,7 +120,7 @@ def run_task(frame,task):
     write_json(R/f'{task}_selection.json',{'selected':selected,'features':features,'validation_mean_macro_building_wape':float(comparison.iloc[0].mean_macro_wape),'fit_cutoff':'2017-01-01','development_rows':len(dev),'test_rows':len(test)})
     # Selection and serialization completed before any final test score.
     result=test[[c for c in frame if c not in features]].copy().reset_index(drop=True)
-    result['predicted_kw']=np.maximum(est.predict(test[features]),0)
+    result['predicted_kw']=np.maximum(predict_power(bundle,test),0)
     baseline_name=next(iter(models)) if task=='hourly' else 'same_month_last_year'
     baseline=clone(models[baseline_name]).fit(dev[features],dev.actual_kw)
     result['baseline_kw']=baseline.predict(test[features])

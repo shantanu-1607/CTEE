@@ -1,6 +1,6 @@
 # Model 3 — seasonal demand and peak / non-peak forecasting
 
-This is the current Model 3 objective, following the user's clarification: forecast electrical demand and identify high-demand periods. All work stays inside `models/model3_khusboo/`. Model 1 and Model 2 files are untouched. The older building-recognition experiment and circuit reassessment remain as historical records; their scores do not describe these forecasts.
+This is the current Model 3 objective, following the user's clarification: forecast electrical demand and identify high-demand periods. All work stays inside `models/model3_khusboo/`. Model 1 and Model 2 files are untouched. The older building-recognition experiment has been removed from the current files; its accuracy does not describe these forecasts.
 
 ## What to read
 
@@ -36,11 +36,11 @@ The issued future forecasts start from the dataset endpoint, **1 January 2018**.
 
 ## Run checks and inference
 
-Use Python 3.13 and `../requirements.txt` in an isolated environment. Run from the repository root:
+Use Python 3.12 or 3.13 and `../requirements.txt` in an isolated environment. Run from the repository root:
 
 ```powershell
 python -m unittest discover -s models/model3_khusboo/forecasting -p test_forecasts.py -v
-python models/model3_khusboo/forecasting/verify_forecasts.py
+python models/model3_khusboo/forecasting/verify_forecasts.py --read-only
 python models/model3_khusboo/forecasting/verify_workbook.py
 ```
 
@@ -56,3 +56,18 @@ python models/model3_khusboo/forecasting/predict_forecasts.py --history models/m
 Monthly origins must be the first day of a month and need at least 12 months of history through the preceding month. Hourly forecasts need recent history; more complete history improves lag availability. The operational models do not automatically refit in inference. Only use trusted joblib files.
 
 Report builder: `build_report.py`. Excel builder: `build_workbook.mjs` with the bundled Node runtime and `@oai/artifact-tool` linked through the ignored parent `node_modules`. Scientific charts use matplotlib. The workbook cross-checks Python metrics and source-edit recalculation, and the exported OOXML is checked separately.
+
+## Cross-device numerical ties
+
+During repository cleanup, replay on macOS exposed a one-floating-point-step
+difference in an annual cosine value at a learned tree-bin boundary. Inference
+now resolves `year_cos` values within two floating-point steps of a saved bin
+boundary using that boundary's closed-left tie rule. Power/history values are
+not rounded. The same helper is used by validation, evaluation and inference
+for any future reproduction. A unit test checks calendar ties and confirms
+ordinary power inputs keep their original split behaviour.
+
+All 25,302 hourly and 93 monthly saved test predictions, plus the 81 issued
+operational forecasts, reproduce after this portability correction. Existing
+serialized models, source aggregates, prediction files and reported scores were
+not changed or retrained. This replay is not a new independent evaluation.

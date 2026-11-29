@@ -31,7 +31,7 @@ def main():
                          'axes.titlesize': 13, 'axes.titleweight': 'bold',
                          'axes.spines.top': False, 'axes.spines.right': False})
     blue, teal, orange = '#234a70', '#287d88', '#b56b2a'
-    rows = list(csv.DictReader((ROOT / 'models/simulated-loads/runs/feature-study-20261127/comparison.csv').open()))
+    rows = list(csv.DictReader((ROOT / 'models/simulated-loads/outputs/development-comparison/comparison.csv').open()))
     old = {r['configuration']: r for r in rows}
     selection = json.loads((SIM / 'selection.json').read_text())
     scores = [old['original_19'], selection['validation'], old['all_32']]

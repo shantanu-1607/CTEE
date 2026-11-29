@@ -5,7 +5,7 @@ repository. Its data, code, dependencies, tests and results are independent of
 the other models. Run the commands below from this folder.
 
 The final model is **`runs/final-20261127/model.joblib`**. The prediction command
-uses it by default. Earlier model runs remain preserved as experiment history.
+uses it by default. Earlier fitted alternatives have been removed; numerical development comparisons remain as report evidence.
 
 ## Final feature set
 
@@ -135,13 +135,12 @@ runs/final-20261127/
     report.md                   Final method, results and limitations
     verification.json           Replay, recount and deterministic-refit evidence
     isolation_verification.json Existing repository/history preservation checks
-runs/workbook-20261127/          Archived initial 32-feature experiment
-runs/feature-study-20261127/     Archived 19-configuration feature study
+outputs/development-comparison/ Numerical feature/classifier comparisons, without fitted alternatives
 ```
 
-The old `train`, `evaluate` and `verify` commands retain the original 32-feature
-workflow. Use `finalize` and `verify-final` for the final compact version.
-To inspect an earlier model, pass its path explicitly with `predict --model`.
+Only the final compact workflow is exposed: use `finalize`, `verify-final` and
+`predict`. Reproduction checks the saved final source audit and split IDs.
+Older 19- and 32-feature fitted models are no longer included.
 
 ## Dataset scope
 

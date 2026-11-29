@@ -1,5 +1,14 @@
 # Files to show the professor
 
+The repository now keeps three projects: Excel, Drive and ZIP. The existing Word
+submission and PDF below cover Excel and Drive. For ZIP, open its
+[forecast report](../models/model3_khusboo/forecasting/outputs/report.md) and
+[Excel results](../models/model3_khusboo/forecasting/outputs/forecast_results.xlsx),
+then run `python run_model.py zip info` and `python run_model.py zip demo`.
+The abandoned ZIP building classifier and superseded fitted Excel alternatives
+are removed. ZIP forecasts do not predict circuit/behaviour labels.
+
+
 ## Current assignment submission
 
 Open **[the consolidated Word submission](feature_assignment_submission.docx)**

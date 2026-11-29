@@ -18,7 +18,7 @@ All original 19 electrical inputs are retained. No ID, timestamp, hour, label or
 
 Eight declared six/seven-addition configurations were compared using identical gradient boosting settings and the original four expanding-date development folds. Selection maximizes mean macro-F1 across the two targets and four folds. No target accuracy was imposed. The previous feature study informed the candidate list using development results. Repeated development comparisons can make validation results optimistic.
 
-Selected configuration: `seven_outer_response`. The final pipeline was fitted on all 13,300 development rows (August 1–24, 2022), then saved. The 3,500 August 25–31 rows remain excluded from fitting. The source workbook, original split IDs and earlier model runs are preserved.
+Selected configuration: `seven_outer_response`. The final pipeline was fitted on all 13,300 development rows (August 1–24, 2022), then saved. The 3,500 August 25–31 rows remain excluded from fitting. The source workbook, original split IDs and numerical development comparisons are preserved.
 
 Each target uses 250 boosting iterations, at most 15 leaves, learning rate 0.07, L2 regularization 1, no early stopping and seed 42. Validation imputation is fitted separately inside each training fold.
 

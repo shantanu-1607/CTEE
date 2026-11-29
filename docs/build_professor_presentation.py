@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SIM = ROOT / "models/simulated-loads/runs/final-20261127"
-HISTORY = ROOT / "models/simulated-loads/runs/workbook-20261127"
-STUDY = ROOT / "models/simulated-loads/runs/feature-study-20261127"
+HISTORY = ROOT / "models/simulated-loads/outputs/development-comparison"
+STUDY = ROOT / "models/simulated-loads/outputs/development-comparison"
 TIM = ROOT / "models/timestamped-loads/runs/timestamped"
 DATA = DOCS / "presentation_data.json"
 
@@ -87,7 +87,7 @@ def collect():
             {"label": "Earlier full set", "features": 32,
              **{key: float(previous["all_32"][key]) for key in selection["validation"]}},
         ],
-        "initial_workbook_comparison": read_csv(HISTORY / "comparison.csv"),
+        "initial_workbook_comparison": read_csv(HISTORY / "initial-classifier-comparison.csv"),
         "compact_comparison": read_csv(SIM / "comparison.csv"),
         "timestamped_comparison": read_csv(TIM / "comparison.csv"),
         "verification": {"independent_prediction_recounts_match": True,
@@ -407,7 +407,7 @@ def pdf():
     start("Live demonstration and the code to open", "Run these commands from the existing local CTEE repository. Present saved results separately from live usage examples.")
     table([
         ["Command", "What the professor sees"],
-        ["python run_model.py list", "The two independent model folders and classifier names"],
+        ["python run_model.py list", "The three dataset projects and classifier names"],
         ["python run_model.py simulated demo", "Saved result verification + live predictions for five unlabelled development examples"],
         ["python run_model.py timestamped demo", "Saved result verification + live predictions for four complete development recordings"],
         ["python run_model.py simulated verify --refit", "Optional fixed-seed training reproduction without replacing saved weights"],

@@ -1,8 +1,0 @@
-{
-  "selected_model": "boosting_response",
-  "selection_metric": "mean_macro_f1",
-  "validation_mean_macro_f1": 0.9839053137215282,
-  "test_used_in_selection": false,
-  "training_rows": 13300,
-  "source_sha256": "d03aa7ebf6d6c0f4a0118d9bc91b4cb0d2ab00282df8da4fdf622c95f5686b9f"
-}

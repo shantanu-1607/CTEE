@@ -1,4 +1,4 @@
-# Optional shared environment for both active models.
-# Each model retains its own dependency file and can use a separate .venv.
+# Shared environment for Excel and Drive only (scikit-learn 1.8.0).
+# ZIP uses its own environment: models/model3_khusboo/requirements.txt (1.7.1).
 -r models/timestamped-loads/requirements.txt
 -r models/simulated-loads/requirements.txt

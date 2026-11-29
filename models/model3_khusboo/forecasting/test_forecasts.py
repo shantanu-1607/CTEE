@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from forecast_core import BUILDINGS,hourly_features,monthly_features,feature_columns,HistoryBaseline,season
+from forecast_core import BUILDINGS,hourly_features,monthly_features,feature_columns,HistoryBaseline,season,predict_power
 from train_forecasts import folds_for,regression_scores
 
 def hourly_fixture():
@@ -10,6 +10,31 @@ def hourly_fixture():
     return pd.concat([pd.DataFrame({'timestamp':idx,'building':b,'power_kw':10+i+np.arange(len(idx))*.01,'valid_minutes':60}) for i,b in enumerate(BUILDINGS)],ignore_index=True)
 
 class ForecastChecks(unittest.TestCase):
+    def test_calendar_rounding_preserves_tree_ties_without_rounding_demand(self):
+        from sklearn.ensemble import HistGradientBoostingRegressor
+        from sklearn.base import clone
+        from sklearn.impute import SimpleImputer
+        from sklearn.pipeline import make_pipeline
+
+        source = pd.DataFrame({'year_cos': [0.] * 30 + [1.] * 30})
+        pipeline = make_pipeline(SimpleImputer(), HistGradientBoostingRegressor(
+            max_iter=10, max_bins=2, min_samples_leaf=5, early_stopping=False))
+        pipeline.fit(source, np.r_[np.zeros(30), np.full(30, 10.)])
+        boundary = pipeline[-1]._bin_mapper.bin_thresholds_[0][0]
+        values = pd.DataFrame({'year_cos': [boundary, np.nextafter(boundary, np.inf), boundary + .001]})
+        bundle = {'model': pipeline, 'features': ['year_cos']}
+        result = predict_power(bundle, values)
+        self.assertEqual(result[0], result[1])
+        self.assertGreater(result[2], result[0])
+        # Ordinary numerical predictors retain the model's exact split behaviour.
+        continuous = clone(pipeline).fit(source.rename(columns={'year_cos': 'power_kw'}),
+                                         np.r_[np.zeros(30), np.full(30, 10.)])
+        bundle = {'model': continuous, 'features': ['power_kw']}
+        power = values.rename(columns={'year_cos': 'power_kw'})
+        np.testing.assert_allclose(
+            predict_power(bundle, power), continuous.predict(power),
+        )
+
     def test_day_ahead_cannot_see_target_day(self):
         source=hourly_fixture()
         origin=pd.Timestamp('2014-02-20')

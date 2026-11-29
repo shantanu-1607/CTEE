@@ -1,3 +1,8 @@
+> Current scope: three dataset projects are retained. This guide and its PDF
+> cover Excel and Drive. ZIP's current forecasting report and commands are in
+> `models/model3_khusboo/README.md`; use `python run_model.py zip demo`.
+> Earlier fitted alternatives and ZIP's abandoned SVM have been removed.
+
 # Professor demonstration and code guide
 
 This repository currently has two active, independent models. The third model

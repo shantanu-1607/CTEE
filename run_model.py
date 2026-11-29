@@ -1,4 +1,4 @@
-"""Run either independent model from the repository root without import collisions."""
+"""Run the Excel, Drive and ZIP projects with their isolated model environments."""
 
 import argparse
 import csv
@@ -27,6 +27,13 @@ MODELS = {
         "plot": "runs/final-20261127/confusion_matrices.png",
         "verify": ["verify-final", "--read-only"],
     },
+    "zip": {
+        "folder": "model3_khusboo/forecasting", "module": "verify_forecasts",
+        "classifier": "Hourly gradient boosting and monthly ridge regression",
+        "task": "Forecast building demand and flag high-demand hours",
+        "run": "results", "plot": "outputs/peak_confusion_matrix.png",
+        "verify": ["--read-only"],
+    },
 }
 
 
@@ -36,15 +43,18 @@ def model_directory(name):
 
 def python_for(directory):
     """Prefer an isolated model environment, otherwise use the invoking Python."""
-    for path in (directory / ".venv/bin/python", directory / ".venv/Scripts/python.exe"):
+    paths = [directory / ".venv/bin/python", directory / ".venv/Scripts/python.exe"]
+    if directory.name == "forecasting":
+        paths.extend([directory.parent / ".venv/bin/python", directory.parent / ".venv/Scripts/python.exe"])
+    for path in paths:
         if path.is_file():
             return str(path)
     return sys.executable
 
 
-def run(name, arguments, *, pytest=False):
+def run(name, arguments, *, pytest=False, module=None):
     directory = model_directory(name)
-    module = "pytest" if pytest else MODELS[name]["module"]
+    module = module or ("pytest" if pytest else MODELS[name]["module"])
     command = [python_for(directory), "-m", module, *map(str, arguments)]
     cache = directory / ".cache/matplotlib"
     cache.mkdir(parents=True, exist_ok=True)
@@ -63,6 +73,17 @@ def info(name):
     specification = MODELS[name]
     directory = model_directory(name)
     artifacts = directory / specification["run"]
+    if name == "zip":
+        print(f"\nZIP: {specification['classifier']}")
+        print(f"Task: {specification['task']}")
+        for task in ("hourly", "monthly"):
+            metrics = read_json(artifacts / f"{task}_test_metrics.json")
+            score = metrics["overall"]
+            print(f"{task.capitalize()} 2017 evaluation: MAE {score['mae_kw']:.3f} kW, WAPE {score['wape']:.2%}")
+        print("Scope: forecasting, not circuit/behaviour classification. The 2017 data had previously been inspected.")
+        print(f"Saved models: {(directory / 'artifacts').relative_to(ROOT)}")
+        print(f"Report: {(directory / 'outputs/report.md').relative_to(ROOT)}", flush=True)
+        return
     metrics = read_json(artifacts / "test_metrics.json")
     print(f"\n{name.upper()}: {specification['classifier']}", flush=True)
     print(f"Task: {specification['task']}")
@@ -98,6 +119,18 @@ def verify(name, refit=False):
 
 
 def demo(name):
+    if name == "zip":
+        info(name)
+        verify(name)
+        directory = model_directory(name)
+        stamp = datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+        for task in ("hourly", "monthly"):
+            output = directory / "outputs/demo" / f"{task}-{stamp}.csv"
+            run(name, ["--history", directory / "results/hourly_measurements.csv.gz",
+                       "--origin", "2018-01-01", "--task", task, "--output", output],
+                module="predict_forecasts")
+        print("Replayed forecasts from the dataset endpoint, January 2018. These are not current-date forecasts.")
+        return
     info(name)
     print("\nChecking saved predictions and metrics before the demonstration...", flush=True)
     verify(name)
@@ -118,6 +151,8 @@ def demo(name):
 
 
 def reproduce(name, destination):
+    if name == "zip":
+        raise ValueError("ZIP reproduction requires the original archive; follow models/model3_khusboo/README.md")
     directory = model_directory(name)
     target = (directory / destination).resolve()
     if not target.is_relative_to((directory / "runs").resolve()):
@@ -135,11 +170,11 @@ def reproduce(name, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="model", required=True)
-    commands.add_parser("list", help="List the two active independent models")
+    commands.add_parser("list", help="List the three active dataset projects")
     for name in (*MODELS, "all"):
         command = commands.add_parser(name)
         actions = ["info", "verify", "demo", "test"]
-        if name != "all":
+        if name not in ("all", "zip"):
             actions.extend(["predict", "reproduce"])
         command.add_argument("action", choices=actions)
         command.add_argument("--input", type=Path)
@@ -167,7 +202,10 @@ def main():
             elif args.action == "demo":
                 demo(name)
             elif args.action == "test":
-                run(name, ["-q"], pytest=True)
+                if name == "zip":
+                    run(name, ["discover", "-s", ".", "-p", "test_forecasts.py", "-v"], module="unittest")
+                else:
+                    run(name, ["-q"], pytest=True)
             elif args.action == "predict":
                 source, output = args.input.resolve(), args.output.resolve()
                 if not source.is_file():

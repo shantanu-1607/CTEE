@@ -60,7 +60,7 @@ def finalize(source, original, run):
         "classifier": str(study_pipeline(INPUTS).named_steps["classifier"]), "seed": 42,
         "selection": "Highest mean of the two target macro-F1 scores over the four development folds",
         "tie_break": "Fewer features, then alphabetical configuration name",
-        "prior_feature_study": "runs/feature-study-20261127",
+        "prior_feature_study": "outputs/development-comparison",
         "split": "Original four expanding-date development folds and unchanged test IDs",
         "test_used_in_selection": False, "previous_test_results_already_known": True,
         "test_interpretation": "Descriptive re-evaluation on a previously examined holdout, not a fresh independent test",
@@ -159,7 +159,7 @@ def write_report(run, selected, metrics):
               "candidate list using development results. Repeated development comparisons can make validation results optimistic.", "",
               f"Selected configuration: `{selected['configuration']}`. The final pipeline was fitted on all "
               "13,300 development rows (August 1–24, 2022), then saved. The 3,500 August 25–31 rows remain excluded "
-              "from fitting. The source workbook, original split IDs and earlier model runs are preserved.", "",
+              "from fitting. The source workbook, original split IDs and numerical development comparisons are preserved.", "",
               "Each target uses 250 boosting iterations, at most 15 leaves, learning rate 0.07, L2 regularization 1, "
               "no early stopping and seed 42. Validation imputation is fitted separately inside each training fold.", "",
               "## Results", "",

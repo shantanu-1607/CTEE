@@ -1,148 +1,112 @@
-# Electrical load classification
+# Electrical load models
 
-Two independent models share this repository. The third model is deferred.
+This repository keeps exactly three dataset projects: **Excel**, **Drive** and **ZIP**.
+Earlier fitted alternatives and the abandoned ZIP building-recognition experiment
+have been removed from the current files. Existing Git history remains available.
 
-| Model folder | Classifier | Prediction task |
+| Project | Folder | Current model and output |
 | --- | --- | --- |
-| [models/timestamped-loads/](models/timestamped-loads/README.md) | Extra Trees, 400 trees | R/I/RC/RLC for a complete recording |
-| [models/simulated-loads/](models/simulated-loads/README.md) | Two Histogram Gradient Boosting classifiers | Behaviour and circuit category for one simulated load |
+| Excel | [models/simulated-loads](models/simulated-loads/README.md) | Final 26-feature Histogram Gradient Boosting pipeline; behaviour CC/CP/CZ and seven circuit categories |
+| Drive | [models/timestamped-loads](models/timestamped-loads/README.md) | 400-tree Extra Trees classifier; R/I/RC/RLC per complete recording |
+| ZIP | [models/model3_khusboo](models/model3_khusboo/README.md) | Building demand forecasting: hourly gradient boosting and monthly ridge regression, with hourly peak flags |
 
-Each model owns its code, input data, trained artifacts, tests, dependency files
-and reports. The archived neural-network branch is unchanged and is not an
-active third project in this layout.
+A project can contain more than one estimator: Excel has one classifier per target,
+and ZIP has hourly/monthly models with separate evaluation and operational fits.
+These are parts of their respective projects, not additional dataset projects.
+The ZIP data does not provide verified circuit/behaviour labels; its forecasts do
+not fulfil the same prediction task as the Excel and Drive classifiers.
 
-## Quick start
+## Set up and run
 
-Use Python 3.12 from the repository root:
+Use Python 3.12 for Excel and Drive:
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run_model.py list
-python run_model.py all info
-python run_model.py all verify
-python run_model.py all test
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
-The root dependency file includes each model's dependency file. Independent
-model environments are also supported; the launcher prefers a model's own
-`.venv` when present.
+ZIP requires a separate environment because its saved models use scikit-learn
+1.7.1, while Excel and Drive use 1.8.0. Python 3.12 or 3.13 can run its pinned
+packages; the original ZIP training used 3.13.3.
 
-## Demonstrate to the professor
+```sh
+python3.12 -m venv models/model3_khusboo/.venv
+models/model3_khusboo/.venv/bin/python -m pip install -r models/model3_khusboo/requirements.txt
+python run_model.py list
+python run_model.py all info
+python run_model.py all test
+python run_model.py all verify
+```
 
-For the common feature extraction assignment, submit the
-[consolidated Word report](docs/feature_assignment_submission.docx). It includes
-the nine required sections in 19 pages, with formula references, verification
-findings, class balance, ranking charts, voltage-response curves, feature-set
-comparison, architecture, all three confusion matrices, accuracy bars, demo
-commands and a proposed two-member review split. A page-by-page explanation is
-in [the demonstration guide](docs/professor-demo.md).
-The long calculated-value tables have been removed from Word and remain in CSV
-evidence, together with all 274 input rankings and the 44 analytic checks.
-The [complete feature catalogue](docs/feature_assignment_feature_catalogue.csv)
-and [Python verification implementation](docs/feature_assignment_analysis.py)
-provide supporting evidence. See the checklist below for all output locations.
-
-Start with [the presentation checklist](docs/SHOW-FIRST.md), then open
-[the illustrated presentation](docs/professor-presentation.pdf) in Preview.
-It includes the architectures, feature experiment, evaluation charts, confusion
-matrices and the live demonstration sequence. The ten standalone figures stay
-beside each model's saved results; no model or dataset was moved for this update.
+On Windows, use the corresponding `Scripts/python.exe` and activation paths.
+The launcher selects ZIP's separate environment automatically. Verification
+replays saved predictions and checks results without retraining or rewriting
+saved artifacts. To demonstrate inference:
 
 ```sh
 python run_model.py simulated demo
 python run_model.py timestamped demo
+python run_model.py zip demo
 ```
 
-Each demonstration shows saved results, verifies the trained artifact and
-predictions, then performs live inference on a small unlabelled development
-example. It writes a new probabilities CSV under that model's `outputs/demo/`.
-It does not retrain or overwrite the saved result records.
+`simulated` means Excel and `timestamped` means Drive in the launcher. ZIP's demo
+replays forecasts from the dataset endpoint in January 2018, not present-day
+forecasts. Demo outputs go to ignored model-local `outputs/demo/` directories.
 
-Use `python run_model.py all demo` to run both. The complete presentation
-sequence, architecture diagrams, file roles, training commands and caveats are
-in the [professor demonstration guide](docs/professor-demo.md).
+## Current results
 
-## Saved results
+| Project | Evaluation | Saved result |
+| --- | --- | --- |
+| Excel | Previously examined holdout, descriptive re-evaluation | Both labels correct: 97.17% (3,401/3,500) |
+| Drive | Held-out houses, re-evaluated after duplicate-group correction | Accuracy: 93.95% (202/215) |
+| ZIP hourly | Retrospective 2017 demand forecast | MAE: 2.749 kW; WAPE: 12.19% |
+| ZIP monthly | Retrospective 2017 demand forecast | MAE: 2.127 kW; WAPE: 9.10% |
 
-| Model | Evaluation | Accuracy |
-| --- | --- | ---: |
-| Timestamped | Saved evaluation on held-out houses | 93.95% (202/215 recordings) |
-| Simulated, final 26 features | Mean development validation, both labels correct | 96.98% |
-| Simulated, final 26 features | Previously examined holdout, descriptive re-evaluation, both correct | 97.17% (3,401/3,500 loads) |
+Excel is simulated; real-appliance performance has not been established. Drive
+predicts supplied annotations, not independently verified circuit topology.
+ZIP's 2017 data had previously been inspected for an abandoned experiment.
+Its monthly forecast is effectively tied with the seasonal baseline and has
+worse RMSE. Do not convert WAPE to accuracy or rank these different tasks by
+comparing their headline scores.
 
-The timestamped holdout was re-evaluated after a duplicate-group correction.
-The simulated holdout had been examined for the earlier model and is not a
-fresh independent test. The two tasks/datasets differ, so their raw accuracies
-do not rank the classifiers against one another.
+## Reports and chart data
 
-- [Timestamped report](models/timestamped-loads/runs/timestamped/report.md)
-- [Timestamped result figure](models/timestamped-loads/runs/timestamped/test_results.png)
-- [Workbook final report](models/simulated-loads/runs/final-20261127/report.md)
-- [Workbook final confusion matrices](models/simulated-loads/runs/final-20261127/confusion_matrices.png)
+- [Excel final model report](models/simulated-loads/runs/final-20261127/report.md)
+- [Drive final model report](models/timestamped-loads/runs/timestamped/report.md)
+- [Drive Word report](models/timestamped-loads/outputs/timestamped-report-20261127/electrical_load_classification_report.docx)
+- [Drive Excel chart data](models/timestamped-loads/outputs/timestamped-report-20261127/chart_data.xlsx)
+- [ZIP forecast report](models/model3_khusboo/forecasting/outputs/report.md)
+- [ZIP Excel results and charts](models/model3_khusboo/forecasting/outputs/forecast_results.xlsx)
+- [Excel/Drive feature assignment Word report](docs/feature_assignment_submission.docx)
+- [Presentation checklist](docs/SHOW-FIRST.md)
+- [Current project handoff](docs/project-handoff.md)
 
-The workbook model uses only the supplied simulated dataset. Its final pipeline
-retains all 19 original inputs plus seven calculated features. Real-appliance
-performance has not been established. The timestamped model uses the previously
-supplied recording features and annotations; neither model is a validated
-future-demand forecasting system.
+The existing consolidated feature-assignment report and presentation cover
+Excel and Drive. ZIP has its own forecast report and workbook. Numerical
+comparisons used to explain Excel feature improvements remain under
+`models/simulated-loads/outputs/development-comparison/`, without older trained
+models. Model comparisons are evaluation evidence, not additional active models.
 
-## Repository layout
+## Layout
 
 ```text
-CTEE/
-  README.md
-  run_model.py                    Shared command launcher, no model logic
-  requirements.txt                Optional shared environment
-  .github/workflows/tests.yml      Separate test jobs for each model
-  docs/
-    SHOW-FIRST.md                  Files and pages to show the professor
-    professor-presentation.pdf     Illustrated presentation with verified charts
-    professor-demo.md              Demo, architectures and file map
-    build_professor_presentation.py Rebuild charts/PDF from saved results
-    presentation_data.json         Chart values and independent numerical checks
-    organization-verification.json File preservation checks
-  models/
-    timestamped-loads/
-      README.md
-      pyproject.toml
-      requirements.txt
-      load_classifier/
-      data/
-      examples/
-      runs/timestamped/
-      tests/
-      scripts/
-      docs/
-      outputs/
-    simulated-loads/
-      README.md
-      pyproject.toml
-      requirements.txt
-      workbook_classifier/
-      data/
-      examples/
-      runs/final-20261127/
-      runs/workbook-20261127/       Preserved earlier experiment
-      runs/feature-study-20261127/  Preserved feature comparison
-      tests/
-      outputs/
+models/
+  simulated-loads/                Excel data, code, final model, results and tests
+    runs/final-20261127/           Only retained fitted Excel experiment
+    outputs/development-comparison/  Numerical evidence for feature comparisons
+  timestamped-loads/              Drive data, code, final model, results and tests
+    runs/timestamped/             Only retained fitted Drive experiment
+  model3_khusboo/                 ZIP project and source audit
+    results/dataset_audit.json    Original archive fingerprint and inspection
+    forecasting/                 Current code, saved forecasts, models and reports
+      artifacts/                 Evaluation and operational bundles/preprocessing
+      results/                   Source aggregates, predictions and metrics
+      outputs/                   Report, charts and workbook
 ```
 
-Model-local CLI commands are run from the respective model folder. From the
-repository root, use `run_model.py` so relative paths and imports stay isolated.
-Large raw recording CSVs, caches, virtual environments and live demo outputs
-are ignored by Git. Prepared recording summaries and saved models are included.
-
-## Repeat training without overwriting results
-
-```sh
-python run_model.py simulated reproduce --run runs/professor-reproduction
-python run_model.py timestamped reproduce --run runs/professor-reproduction
-```
-
-Reproduction destinations must be new directories inside the selected model's
-`runs/`. Re-evaluating an old holdout does not create a fresh independent test.
-Load only trusted model files; the saved joblib artifacts use Python pickle.
+Each project keeps its own data, dependencies, preprocessing and model artifacts.
+Do not overwrite the saved experiments when reproducing training. Use the
+model-local README commands and new output directories. Load only trusted joblib
+files. The large Drive raw CSV and original ZIP remain outside Git; prepared
+features/aggregates and source fingerprints are included.

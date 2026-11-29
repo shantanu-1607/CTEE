@@ -77,6 +77,39 @@ def monthly_features(monthly, future=False):
 META={'actual_kw','timestamp','origin','history_end','building','season','target_month','target_end','lead_months'}
 def feature_columns(frame):return [c for c in frame if c not in META]
 
+def predict_power(bundle, frame):
+    """Keep annual-calendar bin ties stable across numerical platforms.
+
+    The Windows training runtime and macOS can differ by one floating-point
+    step for the same annual cosine. A tree boundary equal to that calendar
+    value must keep its closed-left tie behaviour. Snap only values within two
+    floating-point steps of a learned year_cos boundary; power/history inputs
+    and the fitted model are unchanged.
+    """
+    model = bundle['model']
+    features = bundle['features']
+    if 'year_cos' not in features or not hasattr(model, 'steps'):
+        return model.predict(frame[features])
+    estimator = model.steps[-1][1]
+    if not hasattr(estimator, '_bin_mapper'):
+        return model.predict(frame[features])
+    values = model[:-1].transform(frame[features])
+    column = features.index('year_cos')
+    thresholds = estimator._bin_mapper.bin_thresholds_[column]
+    if len(thresholds):
+        x = values[:, column].copy()
+        insertion = np.searchsorted(thresholds, x)
+        neighbours = np.column_stack([
+            thresholds[np.clip(insertion - 1, 0, len(thresholds) - 1)],
+            thresholds[np.clip(insertion, 0, len(thresholds) - 1)],
+        ])
+        distance = np.abs(neighbours - x[:, None])
+        nearest = neighbours[np.arange(len(x)), distance.argmin(axis=1)]
+        tolerance = 2 * np.spacing(np.maximum(np.abs(x), np.abs(nearest)))
+        tied = np.abs(x - nearest) <= tolerance
+        values[tied, column] = nearest[tied]
+    return estimator.predict(values)
+
 class HistoryBaseline(RegressorMixin, BaseEstimator):
     def __init__(self,columns=('lag_7d',)):
         self.columns=columns

@@ -4,7 +4,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from forecast_core import ROOT,BUILDINGS,hourly_features,monthly_series,monthly_features
+from forecast_core import ROOT,BUILDINGS,hourly_features,monthly_series,monthly_features,predict_power
 
 def predict(history,origin,task,bundle):
     if origin<pd.Timestamp(bundle['fit_cutoff']):raise ValueError('Origin predates the saved model training cutoff')
@@ -31,7 +31,7 @@ def predict(history,origin,task,bundle):
         cols=['origin','building','target_month','lead_months']
         if len(targets)!=9:raise ValueError('Monthly forecasting needs history through the preceding month and at least 12 months of calendar span')
     result=targets[cols].copy()
-    result['forecast_kw']=np.maximum(bundle['model'].predict(targets[bundle['features']]),0)
+    result['forecast_kw']=np.maximum(predict_power(bundle, targets),0)
     if task=='hourly':
         result['peak_threshold_kw']=result.building.map(bundle['peak_threshold_kw'])
         result['predicted_peak']=(result.forecast_kw>result.peak_threshold_kw).astype(int)

@@ -12,3 +12,4 @@ models/*/data/raw/
 models/*/runs/reproduction/
 models/*/runs/final-reproduction/
 models/*/outputs/demo/
+models/model3_khusboo/forecasting/outputs/demo/
