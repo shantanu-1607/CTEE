@@ -1,0 +1,119 @@
+{
+  "metric": "macro-F1",
+  "data": "development validation only",
+  "folds": 4,
+  "repeats_per_fold": 5,
+  "seed_rule": "2026 + 100*fold + repeat",
+  "test_rows_scored": 0,
+  "individual_feature_count": 248,
+  "group_count": 23,
+  "fold_baselines": [
+    {
+      "fold": 0,
+      "train_rows": 657,
+      "validation_rows": 202,
+      "baseline_macro_f1": 0.9261321339950372
+    },
+    {
+      "fold": 1,
+      "train_rows": 642,
+      "validation_rows": 217,
+      "baseline_macro_f1": 0.893352762555019
+    },
+    {
+      "fold": 2,
+      "train_rows": 651,
+      "validation_rows": 208,
+      "baseline_macro_f1": 0.8654934640522876
+    },
+    {
+      "fold": 3,
+      "train_rows": 627,
+      "validation_rows": 232,
+      "baseline_macro_f1": 0.9374940189479728
+    }
+  ],
+  "top_features": [
+    {
+      "rank": 1,
+      "feature": "sin_phi__late",
+      "mean_macro_f1_drop": 0.01240707492262379,
+      "sd_macro_f1_drop": 0.010008220615515704,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 2,
+      "feature": "sin_phi__p90",
+      "mean_macro_f1_drop": 0.01077332238937514,
+      "sd_macro_f1_drop": 0.012854804182623986,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 3,
+      "feature": "i_h5_ratio__p10",
+      "mean_macro_f1_drop": 0.009800285670526066,
+      "sd_macro_f1_drop": 0.011054781148854645,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 4,
+      "feature": "Q_nonactive_var__late",
+      "mean_macro_f1_drop": 0.009102074493507795,
+      "sd_macro_f1_drop": 0.01472020632385788,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 5,
+      "feature": "sin_phi__median",
+      "mean_macro_f1_drop": 0.009100352646656656,
+      "sd_macro_f1_drop": 0.010401162024825621,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 6,
+      "feature": "i_h3_ratio__late",
+      "mean_macro_f1_drop": 0.008214888717895224,
+      "sd_macro_f1_drop": 0.012273714057127644,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 7,
+      "feature": "sin_phi__iqr",
+      "mean_macro_f1_drop": 0.007481661131200213,
+      "sd_macro_f1_drop": 0.006111966072123649,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 8,
+      "feature": "i_thd__late",
+      "mean_macro_f1_drop": 0.006834557775907507,
+      "sd_macro_f1_drop": 0.004125098326826017,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 9,
+      "feature": "i_h3_ratio__median",
+      "mean_macro_f1_drop": 0.006584907811163554,
+      "sd_macro_f1_drop": 0.0113328624240077,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 10,
+      "feature": "i_h3_ratio__p10",
+      "mean_macro_f1_drop": 0.0062314774324916,
+      "sd_macro_f1_drop": 0.008745267324185202,
+      "evaluations": 20,
+      "folds_present": 4
+    }
+  ],
+  "notes": "Conditional model dependence, not causal importance. Correlated features can mask one another. SD spans folds and permutations; not a confidence interval. Negative effects are retained."
+}

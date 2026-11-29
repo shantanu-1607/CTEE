@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Workbook,SpreadsheetFile} from '@oai/artifact-tool';
-const root=process.argv[2];if(!root)throw new Error('Pass the repository root');
+const root=process.argv[2];if(!root)throw new Error('Pass the timestamped model folder');
 const work='/private/tmp/ctee-report-build';
 const data=JSON.parse(await fs.readFile(path.join(work,'report_data.json'),'utf8'));
 const out=path.join(root,'outputs/timestamped-report-20261127');

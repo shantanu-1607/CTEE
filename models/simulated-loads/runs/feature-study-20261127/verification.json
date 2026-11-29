@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "test_rows_scored": 0,
+  "development_rows": 13300,
+  "validation_rows_per_configuration": 8850,
+  "configurations": 19,
+  "same_classifier_and_folds": true,
+  "all_feature_control_matches_original_predictions": true,
+  "all_feature_control_matches_original_metrics": true,
+  "no_test_ids_in_validation_predictions": true,
+  "baseline_saved_model_replay_matches": true,
+  "baseline_model_sha256": "a6657be1f12c52b23b271502acface2f67e9859bd99ac3a0dc2f77d6d3a210ba",
+  "original_model_replaced": false
+}

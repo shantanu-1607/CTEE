@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    "existing_repository_files": {
+      "checked": 48,
+      "changed": []
+    },
+    "original_model_run": {
+      "checked": 15,
+      "changed": []
+    }
+  },
+  "new_files_outside_model_folder": [],
+  "new_model_tests_passed": 10,
+  "external_datasets_used": false,
+  "test_rescored_in_feature_study": false
+}

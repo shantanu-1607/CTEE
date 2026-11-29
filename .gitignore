@@ -8,3 +8,7 @@ __pycache__/
 .DS_Store
 data/raw/
 runs/reproduction/
+models/*/data/raw/
+models/*/runs/reproduction/
+models/*/runs/final-reproduction/
+models/*/outputs/demo/

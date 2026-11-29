@@ -347,7 +347,7 @@ if __name__=='__main__':
   figures(json.loads((WORK/'report_data.json').read_text()))
  else:
   if not args.reference:parser.error('--reference is required')
-  import subprocess
+  import subprocess, sys
   d=prepare_data()
-  subprocess.run([str(ROOT/'.venv/bin/python'),str(Path(__file__).resolve()),'--figures-only'],check=True)
+  subprocess.run([sys.executable,str(Path(__file__).resolve()),'--figures-only'],check=True)
   build_docx(args.reference,d)

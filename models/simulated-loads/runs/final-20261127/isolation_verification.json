@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "external_datasets_used": false,
+  "existing_repository_files": {
+    "checked": 48,
+    "changed": []
+  },
+  "prior_experiment_files": {
+    "checked": 26,
+    "changed": []
+  },
+  "new_files_outside_model_folder": [],
+  "tracked_changes_outside_model_folder": [],
+  "model_tests_passed": 12,
+  "default_prediction_model": "runs/final-20261127/model.joblib"
+}

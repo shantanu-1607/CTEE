@@ -1,0 +1,219 @@
+{
+  "selected_model": "boosting_response",
+  "selection_metric": "mean_macro_f1",
+  "validation_mean_macro_f1": 0.9839053137215282,
+  "test_used_in_selection": false,
+  "training_rows": 13300,
+  "source_sha256": "d03aa7ebf6d6c0f4a0118d9bc91b4cb0d2ab00282df8da4fdf622c95f5686b9f",
+  "model_sha256": "4c89ad715ef7d67d26eb43aff3d24d821a77fe4047288974b277c513887996d4",
+  "feature_names": [
+    "Vrms",
+    "Irms",
+    "P",
+    "Q1",
+    "S",
+    "PF",
+    "phi_deg",
+    "Zmag",
+    "THD_V",
+    "THD_I",
+    "V_L0",
+    "I_L0",
+    "P_L0",
+    "V_L1",
+    "I_L1",
+    "P_L1",
+    "V_L3",
+    "I_L3",
+    "P_L3",
+    "current_voltage_exponent",
+    "current_log_fit_error",
+    "current_relative_L0",
+    "current_relative_L1",
+    "current_relative_L3",
+    "power_voltage_exponent",
+    "power_log_fit_error",
+    "power_relative_L0",
+    "power_relative_L1",
+    "power_relative_L3",
+    "harmonic_ratio",
+    "sin_phase",
+    "cos_phase"
+  ],
+  "training_fit": {
+    "rows": 13300,
+    "joint_correct": 13300,
+    "joint_accuracy": 1.0,
+    "behaviour": {
+      "accuracy": 1.0,
+      "correct": 13300,
+      "macro_f1": 1.0,
+      "labels": [
+        "CC",
+        "CP",
+        "CZ"
+      ],
+      "confusion_matrix": [
+        [
+          4470,
+          0,
+          0
+        ],
+        [
+          0,
+          4377,
+          0
+        ],
+        [
+          0,
+          0,
+          4453
+        ]
+      ],
+      "per_class": {
+        "CC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4470.0
+        },
+        "CP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4377.0
+        },
+        "CZ": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4453.0
+        }
+      }
+    },
+    "circuit": {
+      "accuracy": 1.0,
+      "correct": 13300,
+      "macro_f1": 1.0,
+      "labels": [
+        "R",
+        "L",
+        "C",
+        "RL",
+        "RC",
+        "LC",
+        "RLC"
+      ],
+      "confusion_matrix": [
+        [
+          1885,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1930,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1912,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1877,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1867,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1912,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1917
+        ]
+      ],
+      "per_class": {
+        "R": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1885.0
+        },
+        "L": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1930.0
+        },
+        "C": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1912.0
+        },
+        "RL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1877.0
+        },
+        "RC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1867.0
+        },
+        "LC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1912.0
+        },
+        "RLC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1917.0
+        }
+      }
+    },
+    "mean_macro_f1": 1.0
+  }
+}

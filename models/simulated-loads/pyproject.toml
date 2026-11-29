@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simulated-electrical-loads"
+version = "1.0.0"
+description = "Two-target electrical load classification from voltage-sweep measurements"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.3.5",
+    "pandas==2.2.3",
+    "scikit-learn==1.8.0",
+    "joblib==1.6.0",
+    "matplotlib==3.11.2",
+    "threadpoolctl==3.8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["workbook_classifier*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

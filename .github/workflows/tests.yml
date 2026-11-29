@@ -11,6 +11,12 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        model: [timestamped-loads, simulated-loads]
+    defaults:
+      run:
+        working-directory: models/${{ matrix.model }}
     env:
       MPLCONFIGDIR: .cache/matplotlib
       OPENBLAS_NUM_THREADS: 1
@@ -22,6 +28,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: models/${{ matrix.model }}/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
-      - run: python -m load_classifier verify
+      - if: matrix.model == 'timestamped-loads'
+        run: python -m load_classifier verify
+      - if: matrix.model == 'simulated-loads'
+        run: python -m workbook_classifier verify-final --read-only

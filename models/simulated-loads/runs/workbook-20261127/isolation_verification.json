@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "models/simulated-loads/",
+  "existing_tracked_files_checked": 48,
+  "existing_tracked_files_changed": [],
+  "new_files_outside_model_folder": [],
+  "tracked_changes_outside_model_folder": [],
+  "existing_model_tests_passed": 20,
+  "new_model_tests_passed": 8,
+  "new_model_prediction_replay_passed": true,
+  "new_model_deterministic_refit_passed": true
+}
