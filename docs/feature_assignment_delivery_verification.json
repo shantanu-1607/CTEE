@@ -1,0 +1,64 @@
+{
+  "checked_date": "2026-11-29",
+  "projects": {
+    "excel": "models/simulated-loads",
+    "drive": "models/timestamped-loads",
+    "zip": "models/model3_khusboo"
+  },
+  "project_count": 3,
+  "retained_model_source_and_prediction_sha256": {
+    "models/simulated-loads/runs/final-20261127/model.joblib": "6aca57cd3a377e26e6ddda986ca717dd493d0987775a0f36f7ae723891aeceff",
+    "models/timestamped-loads/runs/timestamped/model.joblib": "8091df8e8fe4d8cbfdce5ba6952f383d48f830cb807614ef7da7a71b493f9409",
+    "models/model3_khusboo/forecasting/artifacts/hourly_evaluation.joblib": "05b944a4e531c2f5722b115871f51415b4d3fdcc0015acad7deda8229e9c840c",
+    "models/model3_khusboo/forecasting/artifacts/hourly_evaluation_preprocessing.joblib": "6182e3f5ffe8d4ba1ac51c385f76cce64f05b673167a4c077035157e584b483f",
+    "models/model3_khusboo/forecasting/artifacts/hourly_operational.joblib": "422e416338f8984ffa86493940b82e266f0e918dd125ccb9b1daa33e6bad6704",
+    "models/model3_khusboo/forecasting/artifacts/hourly_operational_preprocessing.joblib": "48a9733c414c0848eba91bb16f242a421a123152b20cba584828fb7a2b626861",
+    "models/model3_khusboo/forecasting/artifacts/monthly_evaluation.joblib": "ab4e84d758a43fbff7d21529dbea8a6028f9e00a938f721a89d210f0aea36095",
+    "models/model3_khusboo/forecasting/artifacts/monthly_evaluation_preprocessing.joblib": "773a6f81795e6e48f2f9a2563c306053d43f69914da4b41c51f39f277f736bb2",
+    "models/model3_khusboo/forecasting/artifacts/monthly_operational.joblib": "5c139bcbd70c9ce545a9ef55766798b626595b7a30d8bc6515e1a49114808ba8",
+    "models/model3_khusboo/forecasting/artifacts/monthly_operational_preprocessing.joblib": "27d151c40dbdc857ae9c0ac91db81f3d1decde6b7392f23603fe9c631fe6fb0d",
+    "models/simulated-loads/data/workbook/source.xlsx": "d03aa7ebf6d6c0f4a0118d9bc91b4cb0d2ab00282df8da4fdf622c95f5686b9f",
+    "models/timestamped-loads/data/processed/recordings.csv": "aa07587f680c2229a91bcbd4b28d0625c1388e6ee9dc771f82ded2ea6a27c3f4",
+    "models/simulated-loads/runs/final-20261127/test_predictions.csv": "c9e18737c68841ec87b1342b9436fbb477169e7a590f615c4a68c8da7262b48d",
+    "models/timestamped-loads/runs/timestamped/test_predictions.csv": "9998afe0668ae24e5c8478bc6d7605c2e2010ca9f2d686d34828c7994ead5c22",
+    "models/model3_khusboo/forecasting/results/hourly_test_predictions.csv.gz": "249305e089879162609be92a087863eea2c66baf59556dfdbcb90042381bf2f0",
+    "models/model3_khusboo/forecasting/results/monthly_test_predictions.csv.gz": "e5409a2874188752ba180388ae1c87248e88475adf584d9dfe0158655a788281"
+  },
+  "retained_fitted_and_preprocessing_files": 10,
+  "retained_files_byte_identical": true,
+  "removed_fitted_experiments": [
+    "Excel initial 32-feature model",
+    "Excel 19-feature baseline model",
+    "ZIP building-identity SVM and its preprocessing"
+  ],
+  "numerical_development_evidence": "models/simulated-loads/outputs/development-comparison",
+  "unit_tests": {
+    "drive": 20,
+    "excel": 12,
+    "zip": 7,
+    "total": 39
+  },
+  "saved_prediction_replay": {
+    "drive_test_recordings": 215,
+    "excel_holdout_rows": 3500,
+    "zip_hourly_test_forecasts": 25302,
+    "zip_monthly_test_forecasts": 93,
+    "zip_operational_forecasts": 81,
+    "all_match": true
+  },
+  "excel_fixed_seed_refit": {
+    "rows_compared": 16800,
+    "probability_tolerance": 1e-14,
+    "passed": true
+  },
+  "live_inference_demos": {
+    "drive": 4,
+    "excel": 5,
+    "zip_hourly": 72,
+    "zip_monthly": 9,
+    "passed": true
+  },
+  "zip_portability_change": "Resolve year_cos ties within two floating-point steps of learned histogram-bin boundaries. Model parameters and frozen scores/predictions are unchanged. This is an inference portability correction, not a new evaluation.",
+  "cleanup_recovery_commit": "73abc3926fc1be142ebd3881f23f94b5848bd947",
+  "git_history_rewritten": false
+}

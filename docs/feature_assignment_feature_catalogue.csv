@@ -1,0 +1,275 @@
+dataset,feature,base_formula,extraction_formula,units,significance,verification_scope,sample_id,sample_value,rank,mean_macro_f1_drop,sd_macro_f1_drop
+A,v_rms__p10,F01,T01,V,Supply magnitude and operating voltage. Lower robust level,independent summary reproduced; source waveform test,1,119.9553553994658,245,-0.0015527029950328397,0.003406259070714282
+A,v_rms__median,F01,T01,V,Supply magnitude and operating voltage. Typical operating level,independent summary reproduced; source waveform test,1,120.00451847958138,80,0.0007100640131178282,0.002185530918160802
+A,v_rms__p90,F01,T01,V,Supply magnitude and operating voltage. Upper robust level,independent summary reproduced; source waveform test,1,120.0449849240208,209,-0.00029325997786384115,0.001311498491167265
+A,v_rms__iqr,F01,T02,V,Supply magnitude and operating voltage. Middle half variability,independent summary reproduced; source waveform test,1,0.0514523021236215,101,0.00018561815856826813,0.0028576562848087977
+A,v_rms__early,F01,T03,V,Supply magnitude and operating voltage. Initial fifth of recording,independent summary reproduced; source waveform test,1,120.01349299937088,192,0.0,0.0
+A,v_rms__late,F01,T03,V,Supply magnitude and operating voltage. Final fifth of recording,independent summary reproduced; source waveform test,1,120.02311333450618,73,0.0009053940446515363,0.006120571377769447
+A,v_rms__slope,F01,T04,V/s,Supply magnitude and operating voltage. Overall directional trend,independent summary reproduced; source waveform test,1,0.0167532885065003,50,0.0019352976265982758,0.003647540128363644
+A,v_rms__step,F01,T04,V/s,Supply magnitude and operating voltage. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.8420863482169212,95,0.0003498743410318972,0.007344474066919455
+A,i_rms__p10,F01,T01,A,Load magnitude and operating current. Lower robust level,independent summary reproduced; source waveform test,1,0.3504410934807313,220,-0.00052444585454956,0.0016142102808259441
+A,i_rms__median,F01,T01,A,Load magnitude and operating current. Typical operating level,independent summary reproduced; source waveform test,1,0.3514480046877606,33,0.0032688991507708654,0.004606408286458332
+A,i_rms__p90,F01,T01,A,Load magnitude and operating current. Upper robust level,independent summary reproduced; source waveform test,1,0.3535645908934505,18,0.004556030167033748,0.004627569219711326
+A,i_rms__iqr,F01,T02,A,Load magnitude and operating current. Middle half variability,independent summary reproduced; source waveform test,1,0.0012010270059594,38,0.002719993786323088,0.004155279999572148
+A,i_rms__early,F01,T03,A,Load magnitude and operating current. Initial fifth of recording,independent summary reproduced; source waveform test,1,0.3535754513759446,204,-0.00026222292727478,0.0011726965812907837
+A,i_rms__late,F01,T03,A,Load magnitude and operating current. Final fifth of recording,independent summary reproduced; source waveform test,1,0.3506794827292016,45,0.002290981873228448,0.004345617805502676
+A,i_rms__slope,F01,T04,A/s,Load magnitude and operating current. Overall directional trend,independent summary reproduced; source waveform test,1,-0.0118022457359444,23,0.0039540145978893436,0.009463590253598334
+A,i_rms__step,F01,T04,A/s,Load magnitude and operating current. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.0166909836096785,52,0.001801508279303554,0.005672315575765304
+A,P_real_W__p10,F02,T01,W,Useful power distinguishes consumption patterns. Lower robust level,independent summary reproduced; source waveform test,1,23.85744907708,104,9.814432136925343e-05,0.0020081800773337007
+A,P_real_W__median,F02,T01,W,Useful power distinguishes consumption patterns. Typical operating level,independent summary reproduced; source waveform test,1,23.988674553800003,71,0.0009566813763728754,0.0038557898759962418
+A,P_real_W__p90,F02,T01,W,Useful power distinguishes consumption patterns. Upper robust level,independent summary reproduced; source waveform test,1,24.243665036048,15,0.005074055261680799,0.004590453807179469
+A,P_real_W__iqr,F02,T02,W,Useful power distinguishes consumption patterns. Middle half variability,independent summary reproduced; source waveform test,1,0.1665491569750017,228,-0.0006424505614963105,0.004471835944375092
+A,P_real_W__early,F02,T03,W,Useful power distinguishes consumption patterns. Initial fifth of recording,independent summary reproduced; source waveform test,1,24.25096768376,241,-0.0011976709884739256,0.0039094886086032945
+A,P_real_W__late,F02,T03,W,Useful power distinguishes consumption patterns. Final fifth of recording,independent summary reproduced; source waveform test,1,23.85884806216,19,0.004432623187547885,0.004934386563968407
+A,P_real_W__slope,F02,T04,W/s,Useful power distinguishes consumption patterns. Overall directional trend,independent summary reproduced; source waveform test,1,-1.0036705828076165,41,0.0024813634782333447,0.006730804311713481
+A,P_real_W__step,F02,T04,W/s,Useful power distinguishes consumption patterns. Typical adjacent change rate,independent summary reproduced; source waveform test,1,1.6606345199997412,114,0.0,0.0
+A,S_apparent_VA__p10,F02,T01,VA,Total RMS electrical loading. Lower robust level,independent summary reproduced; source source identity,1,42.0601144323373,242,-0.0012336389539065185,0.0038878534323842054
+A,S_apparent_VA__median,F02,T01,VA,Total RMS electrical loading. Typical operating level,independent summary reproduced; source source identity,1,42.17206555620438,37,0.0027832643561378325,0.004098466390231684
+A,S_apparent_VA__p90,F02,T01,VA,Total RMS electrical loading. Upper robust level,independent summary reproduced; source source identity,1,42.41387140194312,21,0.004015735714368895,0.006283127729203994
+A,S_apparent_VA__iqr,F02,T02,VA,Total RMS electrical loading. Middle half variability,independent summary reproduced; source source identity,1,0.1499664565882454,198,-0.00023183565334743416,0.002621856788355561
+A,S_apparent_VA__early,F02,T03,VA,Total RMS electrical loading. Initial fifth of recording,independent summary reproduced; source source identity,1,42.416946203522315,231,-0.0007706630555689819,0.001882203474348535
+A,S_apparent_VA__late,F02,T03,VA,Total RMS electrical loading. Final fifth of recording,independent summary reproduced; source source identity,1,42.08303640355393,40,0.002511067436890946,0.004380629820331576
+A,S_apparent_VA__slope,F02,T04,VA/s,Total RMS electrical loading. Overall directional trend,independent summary reproduced; source source identity,1,-1.4102374106062716,28,0.003519235879132948,0.011632427913493816
+A,S_apparent_VA__step,F02,T04,VA/s,Total RMS electrical loading. Typical adjacent change rate,independent summary reproduced; source source identity,1,2.109572601643642,79,0.0007100640131178282,0.002185530918160802
+A,Q_nonactive_var__p10,F03,T01,var magnitude,"Residual nonactive loading, without reactive sign. Lower robust level",independent summary reproduced; source source identity,1,34.62270211648402,229,-0.0006888776603174052,0.0032756983462146603
+A,Q_nonactive_var__median,F03,T01,var magnitude,"Residual nonactive loading, without reactive sign. Typical operating level",independent summary reproduced; source source identity,1,34.69993611961898,34,0.0030700465257030517,0.007811634651872876
+A,Q_nonactive_var__p90,F03,T01,var magnitude,"Residual nonactive loading, without reactive sign. Upper robust level",independent summary reproduced; source source identity,1,34.828185511668416,16,0.004820998791629149,0.004934823030422716
+A,Q_nonactive_var__iqr,F03,T02,var magnitude,"Residual nonactive loading, without reactive sign. Middle half variability",independent summary reproduced; source source identity,1,0.0883331130415427,56,0.0015804335791249513,0.003108355070435094
+A,Q_nonactive_var__early,F03,T03,var magnitude,"Residual nonactive loading, without reactive sign. Initial fifth of recording",independent summary reproduced; source source identity,1,34.829897653128164,202,-0.00026222292727478,0.0011726965812907837
+A,Q_nonactive_var__late,F03,T03,var magnitude,"Residual nonactive loading, without reactive sign. Final fifth of recording",independent summary reproduced; source source identity,1,34.665058335269066,4,0.009102074493507795,0.01472020632385788
+A,Q_nonactive_var__slope,F03,T04,var magnitude/s,"Residual nonactive loading, without reactive sign. Overall directional trend",independent summary reproduced; source source identity,1,-1.0175102611986406,13,0.00541597969829431,0.007526493101590944
+A,Q_nonactive_var__step,F03,T04,var magnitude/s,"Residual nonactive loading, without reactive sign. Typical adjacent change rate",independent summary reproduced; source source identity,1,1.9557760432685716,115,0.0,0.0
+A,pf__p10,F03,T01,ratio,Useful fraction of total RMS power. Lower robust level,independent summary reproduced; source source identity,1,0.5670566237046063,113,7.95823298926912e-08,0.004049134658101812
+A,pf__median,F03,T01,ratio,Useful fraction of total RMS power. Typical operating level,independent summary reproduced; source source identity,1,0.5687953061717831,200,-0.0002389661344467442,0.006940493189080061
+A,pf__p90,F03,T01,ratio,Useful fraction of total RMS power. Upper robust level,independent summary reproduced; source source identity,1,0.5715224701074065,102,0.0001712370152737841,0.0052213161291034425
+A,pf__iqr,F03,T02,ratio,Useful fraction of total RMS power. Middle half variability,independent summary reproduced; source source identity,1,0.0025649764046086,12,0.005651710565539208,0.006155077365106165
+A,pf__early,F03,T03,ratio,Useful fraction of total RMS power. Initial fifth of recording,independent summary reproduced; source source identity,1,0.5719983846153693,83,0.000551320649297421,0.0032279308012241963
+A,pf__late,F03,T03,ratio,Useful fraction of total RMS power. Final fifth of recording,independent summary reproduced; source source identity,1,0.5671017805988974,194,-4.3840956988217e-05,0.002110314060831585
+A,pf__slope,F03,T04,ratio/s,Useful fraction of total RMS power. Overall directional trend,independent summary reproduced; source source identity,1,-0.0041470002857547,48,0.002047666461111081,0.004545118159088433
+A,pf__step,F03,T04,ratio/s,Useful fraction of total RMS power. Typical adjacent change rate,independent summary reproduced; source source identity,1,0.0266963755952255,103,0.0001560739113989018,0.0028936791720782463
+A,i_crest_factor__p10,F04,T01,ratio,Peaky current signatures from nonlinear loads. Lower robust level,independent summary reproduced; source source identity,1,3.1317475493496256,108,4.221028633524249e-05,0.0053713353867225495
+A,i_crest_factor__median,F04,T01,ratio,Peaky current signatures from nonlinear loads. Typical operating level,independent summary reproduced; source source identity,1,3.18353885452484,215,-0.00043902119007646623,0.0036504528106676803
+A,i_crest_factor__p90,F04,T01,ratio,Peaky current signatures from nonlinear loads. Upper robust level,independent summary reproduced; source source identity,1,3.227990561398347,75,0.0008159348351800211,0.0021418562805499896
+A,i_crest_factor__iqr,F04,T02,ratio,Peaky current signatures from nonlinear loads. Middle half variability,independent summary reproduced; source source identity,1,0.047138043963713,214,-0.0004377828508819959,0.0054201903279709985
+A,i_crest_factor__early,F04,T03,ratio,Peaky current signatures from nonlinear loads. Initial fifth of recording,independent summary reproduced; source source identity,1,3.18684538805763,227,-0.0006009705640999729,0.0029713456772768377
+A,i_crest_factor__late,F04,T03,ratio,Peaky current signatures from nonlinear loads. Final fifth of recording,independent summary reproduced; source source identity,1,3.1664519247776166,32,0.003322803097409577,0.006091145414005448
+A,i_crest_factor__slope,F04,T04,ratio/s,Peaky current signatures from nonlinear loads. Overall directional trend,independent summary reproduced; source source identity,1,0.0046846514199462,224,-0.0005501476630535018,0.001697425759081218
+A,i_crest_factor__step,F04,T04,ratio/s,Peaky current signatures from nonlinear loads. Typical adjacent change rate,independent summary reproduced; source source identity,1,1.6726688044578124,30,0.0033876219102207117,0.005918241297431932
+A,v_crest_factor__p10,F04,T01,ratio,Supply waveform peak shape. Lower robust level,independent summary reproduced; source source identity,1,1.4135561839399704,225,-0.0005741587673453619,0.0028010336217401915
+A,v_crest_factor__median,F04,T01,ratio,Supply waveform peak shape. Typical operating level,independent summary reproduced; source source identity,1,1.4140795474183003,89,0.00037123631713653626,0.004032352159122798
+A,v_crest_factor__p90,F04,T01,ratio,Supply waveform peak shape. Upper robust level,independent summary reproduced; source source identity,1,1.414575028515424,234,-0.0007943711647917185,0.0030634172466348676
+A,v_crest_factor__iqr,F04,T02,ratio,Supply waveform peak shape. Middle half variability,independent summary reproduced; source source identity,1,0.0004668728618228,106,9.26626874214409e-05,0.001988109004279689
+A,v_crest_factor__early,F04,T03,ratio,Supply waveform peak shape. Initial fifth of recording,independent summary reproduced; source source identity,1,1.4137918015486537,78,0.0007846407576237891,0.005541116133211355
+A,v_crest_factor__late,F04,T03,ratio,Supply waveform peak shape. Final fifth of recording,independent summary reproduced; source source identity,1,1.4143125549983404,197,-0.0001717730649830218,0.0055194011428338526
+A,v_crest_factor__slope,F04,T04,ratio/s,Supply waveform peak shape. Overall directional trend,independent summary reproduced; source source identity,1,0.0001089179115126,239,-0.0011366676187811841,0.0023368663807618846
+A,v_crest_factor__step,F04,T04,ratio/s,Supply waveform peak shape. Typical adjacent change rate,independent summary reproduced; source source identity,1,0.0171953471948115,240,-0.0011420028608663036,0.002346583544453804
+A,i_form_factor__p10,F04,T01,ratio,Rectified shape relative to heating magnitude. Lower robust level,independent summary reproduced; source waveform test,1,1.6240815568485565,29,0.003431536124716322,0.008317768571635097
+A,i_form_factor__median,F04,T01,ratio,Rectified shape relative to heating magnitude. Typical operating level,independent summary reproduced; source waveform test,1,1.6280982780275142,87,0.0004245408640080772,0.005391179797009141
+A,i_form_factor__p90,F04,T01,ratio,Rectified shape relative to heating magnitude. Upper robust level,independent summary reproduced; source waveform test,1,1.6303898135302664,57,0.001540159658007295,0.0031643374201259468
+A,i_form_factor__iqr,F04,T02,ratio,Rectified shape relative to heating magnitude. Middle half variability,independent summary reproduced; source waveform test,1,0.0033363743522574,58,0.0014310586596963215,0.003712145190644984
+A,i_form_factor__early,F04,T03,ratio,Rectified shape relative to heating magnitude. Initial fifth of recording,independent summary reproduced; source waveform test,1,1.6243259866882402,69,0.0010257241016180085,0.0023755974288458682
+A,i_form_factor__late,F04,T03,ratio,Rectified shape relative to heating magnitude. Final fifth of recording,independent summary reproduced; source waveform test,1,1.6297061671771087,54,0.0016323913929448986,0.005742990041398178
+A,i_form_factor__slope,F04,T04,ratio/s,Rectified shape relative to heating magnitude. Overall directional trend,independent summary reproduced; source waveform test,1,0.011252380355172,238,-0.0011148170017609316,0.002839201246029018
+A,i_form_factor__step,F04,T04,ratio/s,Rectified shape relative to heating magnitude. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.0741738604954587,109,3.86776709886294e-05,0.00436764477326745
+A,i_skew__p10,F05,T01,ratio,Current shape asymmetry. Lower robust level,independent summary reproduced; source convention open,1,-0.0020023733859691,247,-0.0021288023676746424,0.003905337045413341
+A,i_skew__median,F05,T01,ratio,Current shape asymmetry. Typical operating level,independent summary reproduced; source convention open,1,0.0077926289177042,67,0.0010650960196767422,0.002601302105068818
+A,i_skew__p90,F05,T01,ratio,Current shape asymmetry. Upper robust level,independent summary reproduced; source convention open,1,0.017759038325333,205,-0.00026222292727478,0.0011726965812907837
+A,i_skew__iqr,F05,T02,ratio,Current shape asymmetry. Middle half variability,independent summary reproduced; source convention open,1,0.0101041275453412,44,0.0023363763189642893,0.005693639724521099
+A,i_skew__early,F05,T03,ratio,Current shape asymmetry. Initial fifth of recording,independent summary reproduced; source convention open,1,0.016374154140935,221,-0.00052444585454956,0.0016142102808259441
+A,i_skew__late,F05,T03,ratio,Current shape asymmetry. Final fifth of recording,independent summary reproduced; source convention open,1,0.0026435787870107,233,-0.0007866687818243401,0.0019212945315227558
+A,i_skew__slope,F05,T04,ratio/s,Current shape asymmetry. Overall directional trend,independent summary reproduced; source convention open,1,-0.015057911433336,121,0.0,0.0
+A,i_skew__step,F05,T04,ratio/s,Current shape asymmetry. Typical adjacent change rate,independent summary reproduced; source convention open,1,0.3630905321715553,246,-0.0017167932211527126,0.004718491293073859
+A,i_kurtosis__p10,F05,T01,ratio,Current peak and tail concentration. Lower robust level,independent summary reproduced; source convention open,1,4.795926239179145,81,0.0006655974443750878,0.004772283599571845
+A,i_kurtosis__median,F05,T01,ratio,Current peak and tail concentration. Typical operating level,independent summary reproduced; source convention open,1,4.817647019178037,53,0.0017816276669502195,0.003927905351539673
+A,i_kurtosis__p90,F05,T01,ratio,Current peak and tail concentration. Upper robust level,independent summary reproduced; source convention open,1,4.837482075385897,85,0.0004283082693743223,0.0014284610434904161
+A,i_kurtosis__iqr,F05,T02,ratio,Current peak and tail concentration. Middle half variability,independent summary reproduced; source convention open,1,0.0244483414595002,17,0.004607392441729208,0.0077262763683505625
+A,i_kurtosis__early,F05,T03,ratio,Current peak and tail concentration. Initial fifth of recording,independent summary reproduced; source convention open,1,4.812175727812123,98,0.00026146314765506106,0.002274891359114309
+A,i_kurtosis__late,F05,T03,ratio,Current peak and tail concentration. Final fifth of recording,independent summary reproduced; source convention open,1,4.828510590394805,35,0.00301612777216117,0.006293269504222289
+A,i_kurtosis__slope,F05,T04,ratio/s,Current peak and tail concentration. Overall directional trend,independent summary reproduced; source convention open,1,0.0631061918712233,195,-6.323548135969692e-05,0.0016030830897379212
+A,i_kurtosis__step,F05,T04,ratio/s,Current peak and tail concentration. Typical adjacent change rate,independent summary reproduced; source convention open,1,0.7191372709927548,199,-0.00023188247496040427,0.006791803972795413
+A,i_zero_cross__p10,F06,T01,count,Oscillation and sign-change structure. Lower robust level,independent summary reproduced; source convention open,1,2.0,126,0.0,0.0
+A,i_zero_cross__median,F06,T01,count,Oscillation and sign-change structure. Typical operating level,independent summary reproduced; source convention open,1,2.0,206,-0.00026222292727478,0.0011726965812907837
+A,i_zero_cross__p90,F06,T01,count,Oscillation and sign-change structure. Upper robust level,independent summary reproduced; source convention open,1,2.0,77,0.0008028730924019622,0.002954652995948296
+A,i_zero_cross__iqr,F06,T02,count,Oscillation and sign-change structure. Middle half variability,independent summary reproduced; source convention open,1,0.0,207,-0.0002660128000145534,0.0020559092257496693
+A,i_zero_cross__early,F06,T03,count,Oscillation and sign-change structure. Initial fifth of recording,independent summary reproduced; source convention open,1,2.0,124,0.0,0.0
+A,i_zero_cross__late,F06,T03,count,Oscillation and sign-change structure. Final fifth of recording,independent summary reproduced; source convention open,1,2.0,125,0.0,0.0
+A,i_zero_cross__slope,F06,T04,count/s,Oscillation and sign-change structure. Overall directional trend,independent summary reproduced; source convention open,1,0.0,236,-0.0008897815234224671,0.003081667203095199
+A,i_zero_cross__step,F06,T04,count/s,Oscillation and sign-change structure. Typical adjacent change rate,independent summary reproduced; source convention open,1,0.0,127,0.0,0.0
+A,f0_Hz__p10,F07,T01,Hz,Fundamental supply frequency and drift. Lower robust level,independent summary reproduced; source convention open,1,59.967041015625,118,0.0,0.0
+A,f0_Hz__median,F07,T01,Hz,Fundamental supply frequency and drift. Typical operating level,independent summary reproduced; source convention open,1,59.967041015625,59,0.0014201280262356563,0.0029140412242144023
+A,f0_Hz__p90,F07,T01,Hz,Fundamental supply frequency and drift. Upper robust level,independent summary reproduced; source convention open,1,59.967041015625,201,-0.0002568876851896607,0.0011488366533332942
+A,f0_Hz__iqr,F07,T02,Hz,Fundamental supply frequency and drift. Middle half variability,independent summary reproduced; source convention open,1,0.0,117,0.0,0.0
+A,f0_Hz__early,F07,T03,Hz,Fundamental supply frequency and drift. Initial fifth of recording,independent summary reproduced; source convention open,1,59.967041015625,116,0.0,0.0
+A,f0_Hz__late,F07,T03,Hz,Fundamental supply frequency and drift. Final fifth of recording,independent summary reproduced; source convention open,1,59.967041015625,232,-0.0007866687818243401,0.0019212945315227558
+A,f0_Hz__slope,F07,T04,Hz/s,Fundamental supply frequency and drift. Overall directional trend,independent summary reproduced; source convention open,1,0.0,119,0.0,0.0
+A,f0_Hz__step,F07,T04,Hz/s,Fundamental supply frequency and drift. Typical adjacent change rate,independent summary reproduced; source convention open,1,0.0,120,0.0,0.0
+A,cos_phi__p10,F08,T01,ratio,Fundamental displacement component. Lower robust level,independent summary reproduced; source source identity,1,0.8065540532662252,210,-0.0003133169047601192,0.0062143037753124835
+A,cos_phi__median,F08,T01,ratio,Fundamental displacement component. Typical operating level,independent summary reproduced; source source identity,1,0.8074737556863796,96,0.0003480247491237265,0.004323308291429739
+A,cos_phi__p90,F08,T01,ratio,Fundamental displacement component. Upper robust level,independent summary reproduced; source source identity,1,0.8082102841529976,107,8.724819520714022e-05,0.005146813426096553
+A,cos_phi__iqr,F08,T02,ratio,Fundamental displacement component. Middle half variability,independent summary reproduced; source source identity,1,0.0007258323023184,20,0.004167936354340501,0.005692347271118526
+A,cos_phi__early,F08,T03,ratio,Fundamental displacement component. Initial fifth of recording,independent summary reproduced; source source identity,1,0.8067055641484313,219,-0.00052444585454956,0.0016142102808259441
+A,cos_phi__late,F08,T03,ratio,Fundamental displacement component. Final fifth of recording,independent summary reproduced; source source identity,1,0.8073700943461419,14,0.00524757458478412,0.006942549504507166
+A,cos_phi__slope,F08,T04,ratio/s,Fundamental displacement component. Overall directional trend,independent summary reproduced; source source identity,1,0.0033348600501886,213,-0.00043163677526542597,0.0026077407086104076
+A,cos_phi__step,F08,T04,ratio/s,Fundamental displacement component. Typical adjacent change rate,independent summary reproduced; source source identity,1,0.0296459150114936,47,0.002075436301544653,0.00542401169275527
+A,sin_phi__p10,F08,T01,ratio,Signed leading or lagging phase information. Lower robust level,independent summary reproduced; source source identity,1,-0.5911603494508045,212,-0.0004281917160698978,0.004503496997946846
+A,sin_phi__median,F08,T01,ratio,Signed leading or lagging phase information. Typical operating level,independent summary reproduced; source source identity,1,-0.5899034929505633,5,0.009100352646656656,0.010401162024825621
+A,sin_phi__p90,F08,T01,ratio,Signed leading or lagging phase information. Upper robust level,independent summary reproduced; source source identity,1,-0.5888939941624947,2,0.01077332238937514,0.012854804182623986
+A,sin_phi__iqr,F08,T02,ratio,Signed leading or lagging phase information. Middle half variability,independent summary reproduced; source source identity,1,0.0009935549711755,7,0.007481661131200213,0.006111966072123649
+A,sin_phi__early,F08,T03,ratio,Signed leading or lagging phase information. Initial fifth of recording,independent summary reproduced; source source identity,1,-0.5909535630945335,62,0.001196743181056753,0.005039427575314259
+A,sin_phi__late,F08,T03,ratio,Signed leading or lagging phase information. Final fifth of recording,independent summary reproduced; source source identity,1,-0.5900453610853335,1,0.01240707492262379,0.010008220615515704
+A,sin_phi__slope,F08,T04,ratio/s,Signed leading or lagging phase information. Overall directional trend,independent summary reproduced; source source identity,1,0.0041008689747513,86,0.0004257395431029376,0.002139661930387235
+A,sin_phi__step,F08,T04,ratio/s,Signed leading or lagging phase information. Typical adjacent change rate,independent summary reproduced; source source identity,1,0.0404931787673135,74,0.0008870492200037106,0.003543588018446053
+A,i_h3_ratio__p10,F09,T01,ratio,Third harmonic response. Lower robust level,independent summary reproduced; source waveform test,1,0.7572821109859191,10,0.0062314774324916,0.008745267324185202
+A,i_h3_ratio__median,F09,T01,ratio,Third harmonic response. Typical operating level,independent summary reproduced; source waveform test,1,0.7655348799523896,9,0.006584907811163554,0.0113328624240077
+A,i_h3_ratio__p90,F09,T01,ratio,Third harmonic response. Upper robust level,independent summary reproduced; source waveform test,1,0.7694994187854736,46,0.0021534524009379054,0.005868829349371812
+A,i_h3_ratio__iqr,F09,T02,ratio,Third harmonic response. Middle half variability,independent summary reproduced; source waveform test,1,0.0057866960605661,230,-0.0007230064764813416,0.0038654555473634986
+A,i_h3_ratio__early,F09,T03,ratio,Third harmonic response. Initial fifth of recording,independent summary reproduced; source waveform test,1,0.7567270147348473,90,0.00036856526114515954,0.004741298689925367
+A,i_h3_ratio__late,F09,T03,ratio,Third harmonic response. Final fifth of recording,independent summary reproduced; source waveform test,1,0.7694878934958986,6,0.008214888717895224,0.012273714057127644
+A,i_h3_ratio__slope,F09,T04,ratio/s,Third harmonic response. Overall directional trend,independent summary reproduced; source waveform test,1,0.0166960388955651,60,0.0014201280262356563,0.0029140412242144023
+A,i_h3_ratio__step,F09,T04,ratio/s,Third harmonic response. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.063116106852086,223,-0.000546396394926707,0.003011758689204175
+A,i_h5_ratio__p10,F09,T01,ratio,Fifth harmonic response. Lower robust level,independent summary reproduced; source waveform test,1,0.3914385431314549,3,0.009800285670526066,0.011054781148854645
+A,i_h5_ratio__median,F09,T01,ratio,Fifth harmonic response. Typical operating level,independent summary reproduced; source waveform test,1,0.3976507144644351,27,0.0035385417133699916,0.009827608589322835
+A,i_h5_ratio__p90,F09,T01,ratio,Fifth harmonic response. Upper robust level,independent summary reproduced; source waveform test,1,0.4008661864691136,68,0.0010398647732264676,0.003909118102191979
+A,i_h5_ratio__iqr,F09,T02,ratio,Fifth harmonic response. Middle half variability,independent summary reproduced; source waveform test,1,0.0042945948490531,235,-0.000864075214738913,0.004593630003346199
+A,i_h5_ratio__early,F09,T03,ratio,Fifth harmonic response. Initial fifth of recording,independent summary reproduced; source waveform test,1,0.391137173813494,196,-9.051468121131223e-05,0.004301823829997869
+A,i_h5_ratio__late,F09,T03,ratio,Fifth harmonic response. Final fifth of recording,independent summary reproduced; source waveform test,1,0.4008986172475923,49,0.0019962358274063286,0.007108513084510908
+A,i_h5_ratio__slope,F09,T04,ratio/s,Fifth harmonic response. Overall directional trend,independent summary reproduced; source waveform test,1,0.0142358393609311,39,0.0026962213412306812,0.004250428352223538
+A,i_h5_ratio__step,F09,T04,ratio/s,Fifth harmonic response. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.0768400859751064,226,-0.000595245869908101,0.0035180635127792445
+A,i_h7_ratio__p10,F09,T01,ratio,Seventh harmonic response. Lower robust level,independent summary reproduced; source waveform test,1,0.2058667970778253,31,0.003350838241018389,0.005628259920506165
+A,i_h7_ratio__median,F09,T01,ratio,Seventh harmonic response. Typical operating level,independent summary reproduced; source waveform test,1,0.208782101792587,36,0.002884450534754346,0.003915609667227119
+A,i_h7_ratio__p90,F09,T01,ratio,Seventh harmonic response. Upper robust level,independent summary reproduced; source waveform test,1,0.2123063543993674,91,0.0003550320065589141,0.001587751401707766
+A,i_h7_ratio__iqr,F09,T02,ratio,Seventh harmonic response. Middle half variability,independent summary reproduced; source waveform test,1,0.003604195142035,43,0.0023666372393533253,0.003332597109743129
+A,i_h7_ratio__early,F09,T03,ratio,Seventh harmonic response. Initial fifth of recording,independent summary reproduced; source waveform test,1,0.2059135915401177,203,-0.00026222292727478,0.0011726965812907837
+A,i_h7_ratio__late,F09,T03,ratio,Seventh harmonic response. Final fifth of recording,independent summary reproduced; source waveform test,1,0.2116227248682143,25,0.0038210418099678236,0.003667086362951219
+A,i_h7_ratio__slope,F09,T04,ratio/s,Seventh harmonic response. Overall directional trend,independent summary reproduced; source waveform test,1,0.0043981914643452,82,0.0006334592444113163,0.0038124725028148036
+A,i_h7_ratio__step,F09,T04,ratio/s,Seventh harmonic response. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.0708813973856759,112,1.6204310577622173e-05,0.0037082369265529036
+A,i_thd__p10,F09,T01,ratio,Aggregate current harmonic distortion. Lower robust level,independent summary reproduced; source waveform test,1,0.9203043398703924,11,0.005764258013549989,0.00624184564423823
+A,i_thd__median,F09,T01,ratio,Aggregate current harmonic distortion. Typical operating level,independent summary reproduced; source waveform test,1,0.931200658928834,26,0.0037642236040354715,0.00454237673923698
+A,i_thd__p90,F09,T01,ratio,Aggregate current harmonic distortion. Upper robust level,independent summary reproduced; source waveform test,1,0.9362040806251394,64,0.0011359785631696261,0.003221573171636059
+A,i_thd__iqr,F09,T02,ratio,Aggregate current harmonic distortion. Middle half variability,independent summary reproduced; source waveform test,1,0.0075022737205548,111,2.3919195706123554e-05,0.002548647985529756
+A,i_thd__early,F09,T03,ratio,Aggregate current harmonic distortion. Initial fifth of recording,independent summary reproduced; source waveform test,1,0.9195805093979964,243,-0.0012621416804760033,0.0022428846240088065
+A,i_thd__late,F09,T03,ratio,Aggregate current harmonic distortion. Final fifth of recording,independent summary reproduced; source waveform test,1,0.9361806378782804,8,0.006834557775907507,0.004125098326826017
+A,i_thd__slope,F09,T04,ratio/s,Aggregate current harmonic distortion. Overall directional trend,independent summary reproduced; source waveform test,1,0.0208389488240138,193,-1.1553574451067528e-05,0.0029255454842820163
+A,i_thd__step,F09,T04,ratio/s,Aggregate current harmonic distortion. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.091115484785644,237,-0.0010492735129471187,0.0038156777231994456
+A,v_thd__p10,F09,T01,ratio,Supply distortion context. Lower robust level,independent summary reproduced; source waveform test,1,0.0198790298830409,84,0.00047028792842420677,0.00444262498889311
+A,v_thd__median,F09,T01,ratio,Supply distortion context. Typical operating level,independent summary reproduced; source waveform test,1,0.0202180722228684,248,-0.0026376735528197024,0.0029679032661062013
+A,v_thd__p90,F09,T01,ratio,Supply distortion context. Upper robust level,independent summary reproduced; source waveform test,1,0.0204439108350287,216,-0.00047458664025903376,0.0037003865574957314
+A,v_thd__iqr,F09,T02,ratio,Supply distortion context. Middle half variability,independent summary reproduced; source waveform test,1,0.00029676891206,244,-0.0013884311955220997,0.0033579581764861723
+A,v_thd__early,F09,T03,ratio,Supply distortion context. Initial fifth of recording,independent summary reproduced; source waveform test,1,0.0202867811015861,88,0.00037913795242996984,0.003884057644088054
+A,v_thd__late,F09,T03,ratio,Supply distortion context. Final fifth of recording,independent summary reproduced; source waveform test,1,0.0199653446241175,99,0.00025583990037000295,0.004276883659504016
+A,v_thd__slope,F09,T04,ratio/s,Supply distortion context. Overall directional trend,independent summary reproduced; source waveform test,1,-0.0002177044782747,94,0.0003550320065589141,0.001587751401707766
+A,v_thd__step,F09,T04,ratio/s,Supply distortion context. Typical adjacent change rate,independent summary reproduced; source waveform test,1,0.0096470232238981,218,-0.0005002878135805189,0.00631233647210496
+A,i_spec_centroid_Hz__p10,F10,T01,Hz,Frequency balance of current energy. Lower robust level,independent summary reproduced; source convention open,1,185.90036486928577,92,0.0003550320065589141,0.001587751401707766
+A,i_spec_centroid_Hz__median,F10,T01,Hz,Frequency balance of current energy. Typical operating level,independent summary reproduced; source convention open,1,188.2880665746016,222,-0.00052444585454956,0.0016142102808259441
+A,i_spec_centroid_Hz__p90,F10,T01,Hz,Frequency balance of current energy. Upper robust level,independent summary reproduced; source convention open,1,190.13283977586423,93,0.0003550320065589141,0.001587751401707766
+A,i_spec_centroid_Hz__iqr,F10,T02,Hz,Frequency balance of current energy. Middle half variability,independent summary reproduced; source convention open,1,1.857991797769074,122,0.0,0.0
+A,i_spec_centroid_Hz__early,F10,T03,Hz,Frequency balance of current energy. Initial fifth of recording,independent summary reproduced; source convention open,1,186.6272598360237,70,0.0009727886905869121,0.002400893762033069
+A,i_spec_centroid_Hz__late,F10,T03,Hz,Frequency balance of current energy. Final fifth of recording,independent summary reproduced; source convention open,1,188.97540884907016,55,0.0015942402304938764,0.0027944195939344644
+A,i_spec_centroid_Hz__slope,F10,T04,Hz/s,Frequency balance of current energy. Overall directional trend,independent summary reproduced; source convention open,1,5.471693778519158,110,3.4499500542573e-05,0.002405219315896074
+A,i_spec_centroid_Hz__step,F10,T04,Hz/s,Frequency balance of current energy. Typical adjacent change rate,independent summary reproduced; source convention open,1,78.46174728207986,63,0.0011960937114303739,0.005128848207600205
+A,i_spec_entropy__p10,F11,T01,source scale,Spectral spread and complexity. Lower robust level,independent summary reproduced; source convention open,1,3.040755547568611,211,-0.00035032494924052695,0.00320422521533505
+A,i_spec_entropy__median,F11,T01,source scale,Spectral spread and complexity. Typical operating level,independent summary reproduced; source convention open,1,3.0590667938808815,72,0.0009427018856040359,0.0038992025673104842
+A,i_spec_entropy__p90,F11,T01,source scale,Spectral spread and complexity. Upper robust level,independent summary reproduced; source convention open,1,3.0720874781423535,100,0.0002293208234592392,0.001025553899822175
+A,i_spec_entropy__iqr,F11,T02,source scale,Spectral spread and complexity. Middle half variability,independent summary reproduced; source convention open,1,0.0129779761242367,123,0.0,0.0
+A,i_spec_entropy__early,F11,T03,source scale,Spectral spread and complexity. Initial fifth of recording,independent summary reproduced; source convention open,1,3.0416316359565823,97,0.0002627246774690839,0.001174940476375158
+A,i_spec_entropy__late,F11,T03,source scale,Spectral spread and complexity. Final fifth of recording,independent summary reproduced; source convention open,1,3.067477604509466,61,0.0013555105467745298,0.002450494158187657
+A,i_spec_entropy__slope,F11,T04,source scale/s,Spectral spread and complexity. Overall directional trend,independent summary reproduced; source convention open,1,0.0421007483794129,65,0.0011285733427126242,0.003057910567777042
+A,i_spec_entropy__step,F11,T04,source scale/s,Spectral spread and complexity. Typical adjacent change rate,independent summary reproduced; source convention open,1,0.334376222080478,66,0.0010715636538323914,0.0035005349787078344
+A,i_hf_energy_ratio__p10,F11,T01,ratio,High frequency current energy fraction. Lower robust level,independent summary reproduced; source convention open,1,0.0531427514363068,22,0.003960520703523646,0.005110272161436584
+A,i_hf_energy_ratio__median,F11,T01,ratio,High frequency current energy fraction. Typical operating level,independent summary reproduced; source convention open,1,0.0544301483532658,51,0.001812598992940445,0.003045875514708399
+A,i_hf_energy_ratio__p90,F11,T01,ratio,High frequency current energy fraction. Upper robust level,independent summary reproduced; source convention open,1,0.0554988834808109,208,-0.00029325997786384115,0.001311498491167265
+A,i_hf_energy_ratio__iqr,F11,T02,ratio,High frequency current energy fraction. Middle half variability,independent summary reproduced; source convention open,1,0.0011120116636595,105,9.280907928413407e-05,0.0020229104255212664
+A,i_hf_energy_ratio__early,F11,T03,ratio,High frequency current energy fraction. Initial fifth of recording,independent summary reproduced; source convention open,1,0.053358842444081,76,0.0008028730924019622,0.002954652995948296
+A,i_hf_energy_ratio__late,F11,T03,ratio,High frequency current energy fraction. Final fifth of recording,independent summary reproduced; source convention open,1,0.0547607219101864,24,0.0039448195519866,0.003650891692777093
+A,i_hf_energy_ratio__slope,F11,T04,ratio/s,High frequency current energy fraction. Overall directional trend,independent summary reproduced; source convention open,1,0.0021590700081649,217,-0.00047749953513513964,0.0024368934775707263
+A,i_hf_energy_ratio__step,F11,T04,ratio/s,High frequency current energy fraction. Typical adjacent change rate,independent summary reproduced; source convention open,1,0.0439653171433503,42,0.002434174701754638,0.0038139348199204776
+A,missingindicator_i_h3_ratio__early,T05,T05,binary,Availability of i_h3_ratio__early,exact missing mask and training median verified,1,0.0,128,0.0,0.0
+A,missingindicator_i_h3_ratio__iqr,T05,T05,binary,Availability of i_h3_ratio__iqr,exact missing mask and training median verified,1,0.0,129,0.0,0.0
+A,missingindicator_i_h3_ratio__late,T05,T05,binary,Availability of i_h3_ratio__late,exact missing mask and training median verified,1,0.0,130,0.0,0.0
+A,missingindicator_i_h3_ratio__median,T05,T05,binary,Availability of i_h3_ratio__median,exact missing mask and training median verified,1,0.0,131,0.0,0.0
+A,missingindicator_i_h3_ratio__p10,T05,T05,binary,Availability of i_h3_ratio__p10,exact missing mask and training median verified,1,0.0,132,0.0,0.0
+A,missingindicator_i_h3_ratio__p90,T05,T05,binary,Availability of i_h3_ratio__p90,exact missing mask and training median verified,1,0.0,133,0.0,0.0
+A,missingindicator_i_h3_ratio__slope,T05,T05,binary,Availability of i_h3_ratio__slope,exact missing mask and training median verified,1,0.0,134,0.0,0.0
+A,missingindicator_i_h3_ratio__step,T05,T05,binary,Availability of i_h3_ratio__step,exact missing mask and training median verified,1,0.0,135,0.0,0.0
+A,missingindicator_i_h5_ratio__early,T05,T05,binary,Availability of i_h5_ratio__early,exact missing mask and training median verified,1,0.0,136,0.0,0.0
+A,missingindicator_i_h5_ratio__iqr,T05,T05,binary,Availability of i_h5_ratio__iqr,exact missing mask and training median verified,1,0.0,137,0.0,0.0
+A,missingindicator_i_h5_ratio__late,T05,T05,binary,Availability of i_h5_ratio__late,exact missing mask and training median verified,1,0.0,138,0.0,0.0
+A,missingindicator_i_h5_ratio__median,T05,T05,binary,Availability of i_h5_ratio__median,exact missing mask and training median verified,1,0.0,139,0.0,0.0
+A,missingindicator_i_h5_ratio__p10,T05,T05,binary,Availability of i_h5_ratio__p10,exact missing mask and training median verified,1,0.0,140,0.0,0.0
+A,missingindicator_i_h5_ratio__p90,T05,T05,binary,Availability of i_h5_ratio__p90,exact missing mask and training median verified,1,0.0,141,0.0,0.0
+A,missingindicator_i_h5_ratio__slope,T05,T05,binary,Availability of i_h5_ratio__slope,exact missing mask and training median verified,1,0.0,142,0.0,0.0
+A,missingindicator_i_h5_ratio__step,T05,T05,binary,Availability of i_h5_ratio__step,exact missing mask and training median verified,1,0.0,143,0.0,0.0
+A,missingindicator_i_h7_ratio__early,T05,T05,binary,Availability of i_h7_ratio__early,exact missing mask and training median verified,1,0.0,144,0.0,0.0
+A,missingindicator_i_h7_ratio__iqr,T05,T05,binary,Availability of i_h7_ratio__iqr,exact missing mask and training median verified,1,0.0,145,0.0,0.0
+A,missingindicator_i_h7_ratio__late,T05,T05,binary,Availability of i_h7_ratio__late,exact missing mask and training median verified,1,0.0,146,0.0,0.0
+A,missingindicator_i_h7_ratio__median,T05,T05,binary,Availability of i_h7_ratio__median,exact missing mask and training median verified,1,0.0,147,0.0,0.0
+A,missingindicator_i_h7_ratio__p10,T05,T05,binary,Availability of i_h7_ratio__p10,exact missing mask and training median verified,1,0.0,148,0.0,0.0
+A,missingindicator_i_h7_ratio__p90,T05,T05,binary,Availability of i_h7_ratio__p90,exact missing mask and training median verified,1,0.0,149,0.0,0.0
+A,missingindicator_i_h7_ratio__slope,T05,T05,binary,Availability of i_h7_ratio__slope,exact missing mask and training median verified,1,0.0,150,0.0,0.0
+A,missingindicator_i_h7_ratio__step,T05,T05,binary,Availability of i_h7_ratio__step,exact missing mask and training median verified,1,0.0,151,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__early,T05,T05,binary,Availability of i_hf_energy_ratio__early,exact missing mask and training median verified,1,0.0,152,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__iqr,T05,T05,binary,Availability of i_hf_energy_ratio__iqr,exact missing mask and training median verified,1,0.0,153,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__late,T05,T05,binary,Availability of i_hf_energy_ratio__late,exact missing mask and training median verified,1,0.0,154,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__median,T05,T05,binary,Availability of i_hf_energy_ratio__median,exact missing mask and training median verified,1,0.0,155,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__p10,T05,T05,binary,Availability of i_hf_energy_ratio__p10,exact missing mask and training median verified,1,0.0,156,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__p90,T05,T05,binary,Availability of i_hf_energy_ratio__p90,exact missing mask and training median verified,1,0.0,157,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__slope,T05,T05,binary,Availability of i_hf_energy_ratio__slope,exact missing mask and training median verified,1,0.0,158,0.0,0.0
+A,missingindicator_i_hf_energy_ratio__step,T05,T05,binary,Availability of i_hf_energy_ratio__step,exact missing mask and training median verified,1,0.0,159,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__early,T05,T05,binary,Availability of i_spec_centroid_Hz__early,exact missing mask and training median verified,1,0.0,160,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__iqr,T05,T05,binary,Availability of i_spec_centroid_Hz__iqr,exact missing mask and training median verified,1,0.0,161,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__late,T05,T05,binary,Availability of i_spec_centroid_Hz__late,exact missing mask and training median verified,1,0.0,162,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__median,T05,T05,binary,Availability of i_spec_centroid_Hz__median,exact missing mask and training median verified,1,0.0,163,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__p10,T05,T05,binary,Availability of i_spec_centroid_Hz__p10,exact missing mask and training median verified,1,0.0,164,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__p90,T05,T05,binary,Availability of i_spec_centroid_Hz__p90,exact missing mask and training median verified,1,0.0,165,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__slope,T05,T05,binary,Availability of i_spec_centroid_Hz__slope,exact missing mask and training median verified,1,0.0,166,0.0,0.0
+A,missingindicator_i_spec_centroid_Hz__step,T05,T05,binary,Availability of i_spec_centroid_Hz__step,exact missing mask and training median verified,1,0.0,167,0.0,0.0
+A,missingindicator_i_spec_entropy__early,T05,T05,binary,Availability of i_spec_entropy__early,exact missing mask and training median verified,1,0.0,168,0.0,0.0
+A,missingindicator_i_spec_entropy__iqr,T05,T05,binary,Availability of i_spec_entropy__iqr,exact missing mask and training median verified,1,0.0,169,0.0,0.0
+A,missingindicator_i_spec_entropy__late,T05,T05,binary,Availability of i_spec_entropy__late,exact missing mask and training median verified,1,0.0,170,0.0,0.0
+A,missingindicator_i_spec_entropy__median,T05,T05,binary,Availability of i_spec_entropy__median,exact missing mask and training median verified,1,0.0,171,0.0,0.0
+A,missingindicator_i_spec_entropy__p10,T05,T05,binary,Availability of i_spec_entropy__p10,exact missing mask and training median verified,1,0.0,172,0.0,0.0
+A,missingindicator_i_spec_entropy__p90,T05,T05,binary,Availability of i_spec_entropy__p90,exact missing mask and training median verified,1,0.0,173,0.0,0.0
+A,missingindicator_i_spec_entropy__slope,T05,T05,binary,Availability of i_spec_entropy__slope,exact missing mask and training median verified,1,0.0,174,0.0,0.0
+A,missingindicator_i_spec_entropy__step,T05,T05,binary,Availability of i_spec_entropy__step,exact missing mask and training median verified,1,0.0,175,0.0,0.0
+A,missingindicator_i_thd__early,T05,T05,binary,Availability of i_thd__early,exact missing mask and training median verified,1,0.0,176,0.0,0.0
+A,missingindicator_i_thd__iqr,T05,T05,binary,Availability of i_thd__iqr,exact missing mask and training median verified,1,0.0,177,0.0,0.0
+A,missingindicator_i_thd__late,T05,T05,binary,Availability of i_thd__late,exact missing mask and training median verified,1,0.0,178,0.0,0.0
+A,missingindicator_i_thd__median,T05,T05,binary,Availability of i_thd__median,exact missing mask and training median verified,1,0.0,179,0.0,0.0
+A,missingindicator_i_thd__p10,T05,T05,binary,Availability of i_thd__p10,exact missing mask and training median verified,1,0.0,180,0.0,0.0
+A,missingindicator_i_thd__p90,T05,T05,binary,Availability of i_thd__p90,exact missing mask and training median verified,1,0.0,181,0.0,0.0
+A,missingindicator_i_thd__slope,T05,T05,binary,Availability of i_thd__slope,exact missing mask and training median verified,1,0.0,182,0.0,0.0
+A,missingindicator_i_thd__step,T05,T05,binary,Availability of i_thd__step,exact missing mask and training median verified,1,0.0,183,0.0,0.0
+A,missingindicator_v_thd__early,T05,T05,binary,Availability of v_thd__early,exact missing mask and training median verified,1,0.0,184,0.0,0.0
+A,missingindicator_v_thd__iqr,T05,T05,binary,Availability of v_thd__iqr,exact missing mask and training median verified,1,0.0,185,0.0,0.0
+A,missingindicator_v_thd__late,T05,T05,binary,Availability of v_thd__late,exact missing mask and training median verified,1,0.0,186,0.0,0.0
+A,missingindicator_v_thd__median,T05,T05,binary,Availability of v_thd__median,exact missing mask and training median verified,1,0.0,187,0.0,0.0
+A,missingindicator_v_thd__p10,T05,T05,binary,Availability of v_thd__p10,exact missing mask and training median verified,1,0.0,188,0.0,0.0
+A,missingindicator_v_thd__p90,T05,T05,binary,Availability of v_thd__p90,exact missing mask and training median verified,1,0.0,189,0.0,0.0
+A,missingindicator_v_thd__slope,T05,T05,binary,Availability of v_thd__slope,exact missing mask and training median verified,1,0.0,190,0.0,0.0
+A,missingindicator_v_thd__step,T05,T05,binary,Availability of v_thd__step,exact missing mask and training median verified,1,0.0,191,0.0,0.0
+B,Vrms,F01,F01,V,Nominal voltage context,supplied source value; waveform extractor unavailable,S00001,219.8759,12,0.00022601493169920883,0.0008145354711303054
+B,Irms,F01,F01,A,Nominal current and load size,supplied source value; waveform extractor unavailable,S00001,6.4248,21,4.5252645702109626e-05,0.00024934169572017476
+B,P,F02,F02,W,Nominal real power,supplied source value; waveform extractor unavailable,S00001,1342.5303,26,-0.00017274627832909452,0.0004818819072571933
+B,Q1,F08,F08,var,Signed fundamental reactive response,supplied source value; waveform extractor unavailable,S00001,-438.729,6,0.003754652563219851,0.005696229116671275
+B,S,F02,F02,VA,Nominal total RMS apparent power,supplied source value; waveform extractor unavailable,S00001,1412.663,13,0.00014748904335776803,0.0003070958865424242
+B,PF,F03,F03,ratio,Total real to apparent power ratio,supplied source value; waveform extractor unavailable,S00001,0.9504,1,0.22799314360395667,0.0265019445319262
+B,phi_deg,F08,F08,degrees,Fundamental phase direction and magnitude,supplied source value; waveform extractor unavailable,S00001,-18.1527,2,0.21756655511523787,0.030725529461886978
+B,Zmag,F12,F12,ohm,Nominal voltage to current magnitude,supplied source value; waveform extractor unavailable,S00001,34.2229,23,-3.1423758754756115e-05,0.0003441979417209612
+B,THD_V,F09,F09,ratio,Supply harmonic distortion,supplied source value; waveform extractor unavailable,S00001,0.0547,16,0.00013786447720297025,0.0005740601168153627
+B,THD_I,F09,F09,ratio,Load current harmonic distortion,supplied source value; waveform extractor unavailable,S00001,0.0574,17,0.00013700476533651807,0.0008525607988164581
+B,V_L0,F01,F01,V,Measured low voltage near 90 percent nominal,supplied source value; waveform extractor unavailable,S00001,198.8222,20,6.328409451616945e-05,0.000687241303059136
+B,I_L0,F01,F01,A,Current response at low voltage,supplied source value; waveform extractor unavailable,S00001,5.9737,10,0.00028853526529240006,0.0003985640356457403
+B,P_L0,F02,F02,W,Real power response at low voltage,supplied source value; waveform extractor unavailable,S00001,1125.9773,18,0.0001065139171182894,0.00021611422800137974
+B,V_L1,F01,F01,V,Measured voltage near 95 percent nominal,supplied source value; waveform extractor unavailable,S00001,209.1259,15,0.00014060705298675203,0.0004285105579550977
+B,I_L1,F01,F01,A,Intermediate current response,supplied source value; waveform extractor unavailable,S00001,6.2024,22,2.4616494740287152e-05,0.0002072834009537961
+B,P_L1,F02,F02,W,Intermediate real power response,supplied source value; waveform extractor unavailable,S00001,1231.4946,25,-0.00011901699238183738,0.0003731606492550443
+B,V_L3,F01,F01,V,Measured high voltage near 105 percent nominal,supplied source value; waveform extractor unavailable,S00001,230.8262,19,9.334466803363472e-05,0.000755920295344982
+B,I_L3,F01,F01,A,Current response at high voltage,supplied source value; waveform extractor unavailable,S00001,6.5967,11,0.0002470626968088474,0.00034960105077482586
+B,P_L3,F02,F02,W,Real power response at high voltage,supplied source value; waveform extractor unavailable,S00001,1464.8207,24,-6.11944981550705e-05,0.0004961670581601506
+B,current_voltage_exponent,A01,A01,ratio,Current sensitivity to voltage,independent addition reproduced,S00001,0.6689081505085234,5,0.0042177989682880505,0.0009993859376165278
+B,power_voltage_exponent,A01,A01,ratio,Real power sensitivity to voltage,independent addition reproduced,S00001,1.7585025659574371,8,0.0014157127201083475,0.0009004537119895567
+B,harmonic_ratio,A03,A03,ratio,Current distortion relative to supply distortion,independent addition reproduced,S00001,1.0493601462522852,3,0.21333384578909503,0.011806815139382918
+B,current_relative_L0,A02,A02,ratio,Low voltage current normalized by nominal current,independent addition reproduced,S00001,0.9297876976715228,7,0.003020885065482254,0.0014897952008515404
+B,power_relative_L0,A02,A02,ratio,Low voltage power normalized by nominal power,independent addition reproduced,S00001,0.838697867750173,4,0.015934412413595896,0.0027354425832006564
+B,current_relative_L3,A02,A02,ratio,High voltage current normalized by nominal current,independent addition reproduced,S00001,1.0267556966753828,14,0.00014425296722958003,0.0006971694565445289
+B,power_relative_L3,A02,A02,ratio,High voltage power normalized by nominal power,independent addition reproduced,S00001,1.0910894897493189,9,0.0003172774108108567,0.0008840457247455847

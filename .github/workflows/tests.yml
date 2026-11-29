@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main, timestamped-load-classifier]
+    branches: [main, cleanup/three-model-projects]
   pull_request:
 
 permissions:
@@ -11,6 +11,12 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        model: [timestamped-loads, simulated-loads]
+    defaults:
+      run:
+        working-directory: models/${{ matrix.model }}
     env:
       MPLCONFIGDIR: .cache/matplotlib
       OPENBLAS_NUM_THREADS: 1
@@ -22,6 +28,30 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: models/${{ matrix.model }}/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
-      - run: python -m load_classifier verify
+      - if: matrix.model == 'timestamped-loads'
+        run: python -m load_classifier verify
+      - if: matrix.model == 'simulated-loads'
+        run: python -m workbook_classifier verify-final --read-only
+
+  zip:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: models/model3_khusboo/forecasting
+    env:
+      MPLCONFIGDIR: .cache/matplotlib
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: models/model3_khusboo/requirements.txt
+      - run: python -m pip install -r ../requirements.txt
+      - run: python -m unittest discover -s . -p test_forecasts.py -v
+      - run: python verify_forecasts.py --read-only

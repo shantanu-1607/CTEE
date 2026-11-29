@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "model_and_source_hashes_match": true,
+  "splits_unchanged": true,
+  "original_19_inputs_retained": true,
+  "added_feature_count": 7,
+  "classifier_input_count": 26,
+  "cv_predictions_and_scores_recounted": true,
+  "selection_matches_development_winner": true,
+  "test_rows_replayed": 3500,
+  "independent_confusion_matrix_recount": true,
+  "probabilities_valid": true,
+  "labels_and_metadata_ignored": true,
+  "holdout_reuse_disclosed": true,
+  "deterministic_refit_matches": true,
+  "refit_rows_compared": 16800,
+  "probability_tolerance": 1e-14
+}

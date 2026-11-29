@@ -1,0 +1,8 @@
+feature,max_abs_error,rows,verified
+current_voltage_exponent,1.6431300764452317e-12,16800,True
+power_voltage_exponent,4.805711384392453e-12,16800,True
+harmonic_ratio,0.0,16800,True
+current_relative_L0,0.0,16800,True
+power_relative_L0,0.0,16800,True
+current_relative_L3,0.0,16800,True
+power_relative_L3,0.0,16800,True

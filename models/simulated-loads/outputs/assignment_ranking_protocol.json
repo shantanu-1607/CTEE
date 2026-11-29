@@ -1,0 +1,119 @@
+{
+  "metric": "mean of behaviour and circuit macro-F1",
+  "data": "development validation only",
+  "folds": 4,
+  "repeats_per_fold": 5,
+  "seed_rule": "2026 + 100*fold + repeat",
+  "test_rows_scored": 0,
+  "individual_feature_count": 26,
+  "group_count": 0,
+  "fold_baselines": [
+    {
+      "fold": 0,
+      "train_rows": 4450,
+      "validation_rows": 2188,
+      "baseline_macro_f1": 0.9836296894972025
+    },
+    {
+      "fold": 1,
+      "train_rows": 6638,
+      "validation_rows": 2207,
+      "baseline_macro_f1": 0.9840665304925816
+    },
+    {
+      "fold": 2,
+      "train_rows": 8845,
+      "validation_rows": 2224,
+      "baseline_macro_f1": 0.9851542813755708
+    },
+    {
+      "fold": 3,
+      "train_rows": 11069,
+      "validation_rows": 2231,
+      "baseline_macro_f1": 0.9860362927375216
+    }
+  ],
+  "top_features": [
+    {
+      "rank": 1,
+      "feature": "PF",
+      "mean_macro_f1_drop": 0.22799314360395667,
+      "sd_macro_f1_drop": 0.0265019445319262,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 2,
+      "feature": "phi_deg",
+      "mean_macro_f1_drop": 0.21756655511523787,
+      "sd_macro_f1_drop": 0.030725529461886978,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 3,
+      "feature": "harmonic_ratio",
+      "mean_macro_f1_drop": 0.21333384578909503,
+      "sd_macro_f1_drop": 0.011806815139382918,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 4,
+      "feature": "power_relative_L0",
+      "mean_macro_f1_drop": 0.015934412413595896,
+      "sd_macro_f1_drop": 0.0027354425832006564,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 5,
+      "feature": "current_voltage_exponent",
+      "mean_macro_f1_drop": 0.0042177989682880505,
+      "sd_macro_f1_drop": 0.0009993859376165278,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 6,
+      "feature": "Q1",
+      "mean_macro_f1_drop": 0.003754652563219851,
+      "sd_macro_f1_drop": 0.005696229116671275,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 7,
+      "feature": "current_relative_L0",
+      "mean_macro_f1_drop": 0.003020885065482254,
+      "sd_macro_f1_drop": 0.0014897952008515404,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 8,
+      "feature": "power_voltage_exponent",
+      "mean_macro_f1_drop": 0.0014157127201083475,
+      "sd_macro_f1_drop": 0.0009004537119895567,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 9,
+      "feature": "power_relative_L3",
+      "mean_macro_f1_drop": 0.0003172774108108567,
+      "sd_macro_f1_drop": 0.0008840457247455847,
+      "evaluations": 20,
+      "folds_present": 4
+    },
+    {
+      "rank": 10,
+      "feature": "I_L0",
+      "mean_macro_f1_drop": 0.00028853526529240006,
+      "sd_macro_f1_drop": 0.0003985640356457403,
+      "evaluations": 20,
+      "folds_present": 4
+    }
+  ],
+  "notes": "Conditional model dependence, not causal importance. Correlated features can mask one another. SD spans folds and permutations; not a confidence interval. Negative effects are retained."
+}

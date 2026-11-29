@@ -1,197 +1,112 @@
-# Electrical load classification
+# Electrical load models
 
-The academic deliverables are the [project report](outputs/timestamped-report-20261127/electrical_load_classification_report.docx)
-and [chart data workbook](outputs/timestamped-report-20261127/chart_data.xlsx).
-The report follows the supplied reference's nine-section structure with original
-content for this experiment. The Excel workbook contains the numerical figure
-data, seven editable charts, all test predictions and a feature dictionary.
-Its confusion matrix and headline test scores are formulas linked to the predictions.
+This repository keeps exactly three dataset projects: **Excel**, **Drive** and **ZIP**.
+Earlier fitted alternatives and the abandoned ZIP building-recognition experiment
+have been removed from the current files. Existing Git history remains available.
 
-Predict the supplied **R, I, RC or RLC** label from a complete timestamped
-electrical recording. The new data replaces the previous simulated workbook
-and its CC/CP/CZ prediction task. That work remains in Git history.
+| Project | Folder | Current model and output |
+| --- | --- | --- |
+| Excel | [models/simulated-loads](models/simulated-loads/README.md) | Final 26-feature Histogram Gradient Boosting pipeline; behaviour CC/CP/CZ and seven circuit categories |
+| Drive | [models/timestamped-loads](models/timestamped-loads/README.md) | 400-tree Extra Trees classifier; R/I/RC/RLC per complete recording |
+| ZIP | [models/model3_khusboo](models/model3_khusboo/README.md) | Building demand forecasting: hourly gradient boosting and monthly ridge regression, with hourly peak flags |
 
-The dataset contains **209,554 windows from 1,074 recordings in 55 houses**.
-Each window covers 500 samples at 30,000 Hz, or about 16.67 ms. The supplied
-JSON provides labels and house identifiers. The Drive CSV provides already
-computed electrical measurements; raw waveforms and the feature extractor
-were not supplied with these files.
+A project can contain more than one estimator: Excel has one classifier per target,
+and ZIP has hourly/monthly models with separate evaluation and operational fits.
+These are parts of their respective projects, not additional dataset projects.
+The ZIP data does not provide verified circuit/behaviour labels; its forecasts do
+not fulfil the same prediction task as the Excel and Drive classifiers.
 
-## Model and evaluation
+## Set up and run
 
-The selected model is **Extra Trees with 400 trees**, balanced class weights
-and half of the available features considered at each split. Selection uses mean
-macro-F1 across four validation folds containing separate houses. Candidates
-include a majority baseline, logistic regression, two SVM settings, a random
-forest, gradient boosting, a neural network and Extra Trees settings.
-The initial comparison was followed by three additional Extra Trees variants,
-using development results only. No test score was used for this choice.
-
-The selected setting achieved **92.39% mean validation accuracy** and **0.9056
-mean validation macro-F1**. On the reserved test houses it achieved **93.95%
-accuracy (202/215)**, **0.9275 macro-F1** and **92.50% balanced accuracy**.
-The majority-class test baseline is 31.63%. See the [full test report](runs/timestamped/report.md)
-and [professor explanation](docs/professor-guide.md).
-
-| Test class | Precision | Recall | F1 | Recordings |
-| --- | ---: | ---: | ---: | ---: |
-| R | 1.0000 | 0.9500 | 0.9744 | 60 |
-| I | 1.0000 | 0.7500 | 0.8571 | 40 |
-| RC | 1.0000 | 1.0000 | 1.0000 | 68 |
-| RLC | 0.7833 | 1.0000 | 0.8785 | 47 |
-
-All 13 mistakes were false RLC predictions: 10 actual I recordings and three
-actual R recordings. I recall is the main weakness at 75%. Training accuracy is 100%,
-which is an apparent fit score, not evidence of generalization. Validation
-and test scores provide the useful estimate. Whole-house bootstrap gives an
-approximate 95% accuracy interval of 89.30%–97.77% on this collection.
-
-- Development: 859 recordings from 43 houses, with four grouped validation folds.
-- Test: 215 recordings from 12 other houses, reserved before model comparison.
-- One prediction per recording. All windows from a recording stay together.
-- No house appears in both development and test, or in multiple validation folds.
-- Imputation and scaling are fitted inside each training fold.
-- The selected pipeline is finally fitted on all 859 development recordings.
-
-Five pairs of recordings have identical electrical/time inputs despite different
-IDs and house names. They link house11 and house19, both in development. The
-split keeps these houses in the same validation fold. There are 1,069 distinct
-summary rows and 54 duplicate-connected house groups overall. All recording
-IDs are retained, and no duplicate summary crosses the test boundary.
-
-This duplicate connection was found after an initial test evaluation. The
-development comparison was corrected with the same 12 candidate settings and
-unchanged test IDs. Final selection used corrected development scores, not
-test performance. The reported result is the re-evaluation after that fix.
-
-## How time is used
-
-For each of 23 electrical measurements, the code calculates eight summaries:
-10th percentile, median, 90th percentile, interquartile range, early median,
-late median, slope per second and typical adjacent change per second. Early and
-late refer to the first and last 20% of elapsed time. This produces **184 inputs**
-per recording. The full sequence is required at inference; this is an offline
-classifier, not a real-time or future-load forecasting model.
-
-The fitted imputer adds 64 missing-value indicators, so the selected forest
-actually receives 248 numeric columns: 184 summaries plus 64 indicators.
-
-Inputs include current, voltage, real/apparent/nonactive power, power factor,
-phase sine/cosine, waveform shape and harmonics. ID, label, appliance name,
-house, collection date, window count and recording duration are excluded.
-Raw timestamps and sample/window indices are used for ordering and rate
-calculations, rather than directly as predictors. Equivalent-component
-estimates and algebraically redundant derived columns are omitted.
-
-The median-only ablation for the selected setting scored **0.8899 validation
-macro-F1**, compared with **0.9056** for the full summaries. This comparison
-changes both distribution and time summaries; it does not isolate a causal
-benefit from timestamps alone. Adding features does not automatically improve every classifier setting.
-
-## Run
-
-Use Python 3.12:
+Use Python 3.12 for Excel and Drive:
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q
 ```
 
-Prepared summaries are included, so training does not require the large CSV.
-Use a new run directory for each experiment:
+ZIP requires a separate environment because its saved models use scikit-learn
+1.7.1, while Excel and Drive use 1.8.0. Python 3.12 or 3.13 can run its pinned
+packages; the original ZIP training used 3.13.3.
 
 ```sh
-python -m load_classifier compare --run runs/reproduction
-python -m load_classifier train --run runs/reproduction
-python -m load_classifier evaluate --run runs/reproduction
-python -m load_classifier verify --run runs/reproduction
+python3.12 -m venv models/model3_khusboo/.venv
+models/model3_khusboo/.venv/bin/python -m pip install -r models/model3_khusboo/requirements.txt
+python run_model.py list
+python run_model.py all info
+python run_model.py all test
+python run_model.py all verify
 ```
 
-`compare` refuses a populated directory, `train` refuses an existing trained
-model, and `evaluate` refuses an existing test result. `verify` replays inference
-and recounts saved answers without training or changing model selection. For
-future improvements, use development folds and keep test results out of model
-selection. After substantial development, obtain a new external test set rather
-than repeatedly optimizing against the existing test scores.
-
-To rebuild summaries from the exact Drive source:
+On Windows, use the corresponding `Scripts/python.exe` and activation paths.
+The launcher selects ZIP's separate environment automatically. Verification
+replays saved predictions and checks results without retraining or rewriting
+saved artifacts. To demonstrate inference:
 
 ```sh
-python scripts/download_data.py
-python -m load_classifier prepare --output /tmp/ctee-prepared
+python run_model.py simulated demo
+python run_model.py timestamped demo
+python run_model.py zip demo
 ```
 
-The downloader checks the complete 214,166,054-byte CSV against its SHA-256.
-The raw CSV stays in ignored `data/raw/` because it exceeds GitHub's regular
-file-size limit. The JSON and compact prepared summaries are tracked. Drive
-access is needed only when downloading the original windows.
+`simulated` means Excel and `timestamped` means Drive in the launcher. ZIP's demo
+replays forecasts from the dataset endpoint in January 2018, not present-day
+forecasts. Demo outputs go to ignored model-local `outputs/demo/` directories.
 
-## Predict
+## Current results
 
-Provide complete recordings with `id`, the five time/sample columns and the
-23 measurement columns listed in `data/processed/audit.json`. Labels, appliance
-names and house columns are optional and ignored during prediction.
+| Project | Evaluation | Saved result |
+| --- | --- | --- |
+| Excel | Previously examined holdout, descriptive re-evaluation | Both labels correct: 97.17% (3,401/3,500) |
+| Drive | Held-out houses, re-evaluated after duplicate-group correction | Accuracy: 93.95% (202/215) |
+| ZIP hourly | Retrospective 2017 demand forecast | MAE: 2.749 kW; WAPE: 12.19% |
+| ZIP monthly | Retrospective 2017 demand forecast | MAE: 2.127 kW; WAPE: 9.10% |
 
-```sh
-python -m load_classifier predict --input new_recordings.csv --output predictions.csv
-```
+Excel is simulated; real-appliance performance has not been established. Drive
+predicts supplied annotations, not independently verified circuit topology.
+ZIP's 2017 data had previously been inspected for an abandoned experiment.
+Its monthly forecast is effectively tied with the seasonal baseline and has
+worse RMSE. Do not convert WAPE to accuracy or rank these different tasks by
+comparing their headline scores.
 
-For a runnable example, use `--input examples/recordings.csv`. This file contains
-four recordings from development houses with their labels and names removed.
-It is a usage example, not an additional test set.
+## Reports and chart data
 
-The output has one row per recording, its predicted class and four probabilities.
-These probabilities have not been independently calibrated. Load only trusted
-model files: joblib uses pickle and must not open arbitrary model uploads.
+- [Excel final model report](models/simulated-loads/runs/final-20261127/report.md)
+- [Drive final model report](models/timestamped-loads/runs/timestamped/report.md)
+- [Drive Word report](models/timestamped-loads/outputs/timestamped-report-20261127/electrical_load_classification_report.docx)
+- [Drive Excel chart data](models/timestamped-loads/outputs/timestamped-report-20261127/chart_data.xlsx)
+- [ZIP forecast report](models/model3_khusboo/forecasting/outputs/report.md)
+- [ZIP Excel results and charts](models/model3_khusboo/forecasting/outputs/forecast_results.xlsx)
+- [Excel/Drive feature assignment Word report](docs/feature_assignment_submission.docx)
+- [Presentation checklist](docs/SHOW-FIRST.md)
+- [Current project handoff](docs/project-handoff.md)
+
+The existing consolidated feature-assignment report and presentation cover
+Excel and Drive. ZIP has its own forecast report and workbook. Numerical
+comparisons used to explain Excel feature improvements remain under
+`models/simulated-loads/outputs/development-comparison/`, without older trained
+models. Model comparisons are evaluation evidence, not additional active models.
 
 ## Layout
 
 ```text
-data/meta_labeled.json       Supplied recording descriptions and labels
-data/source.json             Drive source and raw-file fingerprint
-data/processed/              Recording summaries, fixed splits and audit
-load_classifier/data.py     Input validation and house splits
-load_classifier/features.py Timestamp-aware recording summaries
-load_classifier/models.py   Declared classifier settings
-load_classifier/experiment.py Comparison and final training
-load_classifier/evaluate.py Test evaluation, plots, report and verification
-load_classifier/predict.py  Saved-model inference on new feature CSVs
-runs/timestamped/            Comparison, selected model and results
-scripts/download_data.py     Verified download of the source CSV
-tests/                      Time arithmetic, leakage guards and pipeline checks
+models/
+  simulated-loads/                Excel data, code, final model, results and tests
+    runs/final-20261127/           Only retained fitted Excel experiment
+    outputs/development-comparison/  Numerical evidence for feature comparisons
+  timestamped-loads/              Drive data, code, final model, results and tests
+    runs/timestamped/             Only retained fitted Drive experiment
+  model3_khusboo/                 ZIP project and source audit
+    results/dataset_audit.json    Original archive fingerprint and inspection
+    forecasting/                 Current code, saved forecasts, models and reports
+      artifacts/                 Evaluation and operational bundles/preprocessing
+      results/                   Source aggregates, predictions and metrics
+      outputs/                   Report, charts and workbook
 ```
 
-## Scope
-
-**I is kept as written**, not silently renamed to L. There are no CC/CP/CZ
-labels, so those outputs cannot be trained or evaluated from this dataset.
-Each appliance type maps to one supplied load label. Agreement with those
-annotations does not independently establish a physical equivalent circuit.
-
-All collection dates are `July, 2013`, so calendar date cannot distinguish the
-classes. The metadata warns that some recordings are not well calibrated.
-Testing checks new houses within this collection; it does not establish
-performance for unseen appliance categories, countries, simultaneous loads
-or arbitrary electrical conditions. Old workbook scores refer to a different
-dataset and task and should not be compared directly.
-
-Algorithm and evaluation background: [Extra Trees documentation](https://scikit-learn.org/stable/modules/ensemble.html#extremely-randomized-trees)
-and [grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html#stratifiedgroupkfold).
-See `data/README.md` for provenance and source checks.
-
-## Verification
-
-All 20 tests passed. Saved-model inference replays all 215 test predictions,
-and an independent recount matches the reported confusion matrix and scores.
-Rebuilding the prepared data reproduced all three data files byte for byte.
-A second unchanged-seed comparison selected the same model and reproduced
-all cross-validation class predictions, all 400 fitted tree structures and
-all 1,074 recording class predictions. Probabilities matched within 1e-14.
-This establishes local reproducibility, not robustness across random seeds.
-Evidence is recorded in `runs/timestamped/verification.json`.
-
-GitHub Actions runs the test suite and saved-result verification on pushes
-and pull requests. The four-recording prediction example also runs without
-labels or appliance names.
+Each project keeps its own data, dependencies, preprocessing and model artifacts.
+Do not overwrite the saved experiments when reproducing training. Use the
+model-local README commands and new output directories. Load only trusted joblib
+files. The large Drive raw CSV and original ZIP remain outside Git; prepared
+features/aggregates and source fingerprints are included.

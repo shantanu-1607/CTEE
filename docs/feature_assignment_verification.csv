@@ -1,0 +1,16 @@
+check,rows_checked,max_abs_error,mean_abs_error,outside_tolerance,assumption,type
+A S equals Vrms times Irms,209554,1.3642420526593924e-12,2.6484396106811267e-14,0,Total RMS apparent power,identity check
+A nonactive magnitude,209554,9.833911462919787e-12,5.974663056020785e-14,0,"Nonnegative residual magnitude, not signed fundamental reactive power",identity check
+A true power factor,209554,8.246736626915663e-13,3.603199860476804e-14,0,True power factor includes waveform distortion,identity check
+A i crest factor,209554,2.4776589668817905e-09,6.058139517609778e-11,0,Assumes supplied peak is maximum absolute waveform value,identity check
+A v crest factor,209554,5.417888360170764e-14,1.1964157995277722e-14,0,Assumes supplied peak is maximum absolute waveform value,identity check
+A sin_phi,209554,8.881784197001252e-16,3.8839250326137136e-17,0,Supplied fundamental phase angle in degrees,identity check
+A cos_phi,209554,6.661338147750939e-16,4.4353486017766477e-17,0,Supplied fundamental phase angle in degrees,identity check
+A true PF compared with displacement cosine,209554,1.003239153499152,0.1452329764985476,173675,Equality is not expected for distorted waveforms,diagnostic only
+A elapsed window duration,209554,2.723515857283587e-15,1.1504853907724927e-16,0,Sample end inclusive; elapsed-time end exclusive,identity check
+B S from rounded voltage and current,16800,0.013398799999777111,0.005675085964282359,0,Propagated nearest-four-decimal rounding bound,identity check
+B true PF from rounded P and S,16800,5.00430286161091e-05,2.3717770275558554e-05,0,Propagated four-decimal rounding bound,identity check
+B RMS voltage-current ratio,16800,0.0031731409544875078,0.00011847259349501096,0,"Magnitude ratio under distortion, not a complete complex impedance",identity check
+B PF compared with cosine of phase,16800,0.04383310434714668,0.0009115846913388415,4130,Sinusoidal equality is not assumed under distortion,diagnostic only
+B Q1 compared with total RMS sine relation,16800,10163.903725903205,26.68782547048207,14348,Fundamental Q1 need not equal total RMS S sin phase,diagnostic only
+B Q1 THD-adjusted diagnostic,16800,8.668685528490641,0.4178205838539682,7767,Approximate S1 from total RMS and THD; assumes negligible DC and compatible harmonic bands,diagnostic only
